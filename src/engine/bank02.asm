@@ -3338,25 +3338,25 @@ MainMenuEntryTable:
 	db MAINMENU_BEST_TIMES    ; $6
 
 Data_95cb:
-	dbw $33, $7e90
+	dba Gfx_cfe90
 	db V0TILES_8000
 
-	dbw $34, $4168
+	dba Gfx_d0168
 	db V0TILES_8000
 
-	dbw $34, $43c3
+	dba Gfx_d03c3
 	db V0TILES_8000
 
-	dbw $34, $4650
+	dba Gfx_d0650
 	db V0TILES_8000
 
-	dbw $34, $48a3
+	dba Gfx_d08a3
 	db V0TILES_8000
 
-	dbw $34, $4add
+	dba Gfx_d0add
 	db V1TILES_8000
 
-	dbw $34, $4d11
+	dba Gfx_d0d11
 	db V1TILES_8000
 
 MACRO? oam_map

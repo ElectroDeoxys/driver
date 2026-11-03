@@ -39,7 +39,6 @@ Pals_c5320::
 	rgb  0, 18, 31
 
 ; unused
-Pals_c5358::
 	rgb  0,  0,  0
 	rgb  0,  0,  0
 	rgb  0,  0,  0
@@ -84,7 +83,6 @@ Pals_c5450::
 	rgb  0,  0,  0
 
 ; unused
-Pals_c5488::
 	rgb  0,  0,  0
 	rgb  0,  0,  0
 	rgb  0,  0,  0
@@ -129,7 +127,6 @@ Pals_c6800::
 	rgb  0,  0,  0
 
 ; unused
-Pals_c6838::
 	rgb  0,  0,  0
 	rgb 31,  0,  0
 	rgb 12, 12, 11
@@ -172,9 +169,12 @@ Pals_c6930::
 	rgb 12, 12, 11
 	rgb 31, 31, 31
 	rgb  0,  0,  0
-; 0xc6968
 
-SECTION "NewYorkGfx", ROMX[$6970], BANK[$31]
+; unused
+	rgb  0,  0,  0
+	rgb 31,  0,  0
+	rgb 12, 12, 11
+	rgb 31, 31, 31
 
 NewYorkGfx:: INCBIN "gfx/cities/new_york.2bpp"
 
@@ -213,9 +213,12 @@ Pals_c7a40::
 	rgb 31, 31, 31
 	rgb  0,  7, 31
 	rgb  0,  0,  0
-; 0xc7a78
 
-SECTION "NewYorkDebugGfx", ROMX[$7a80], BANK[$31]
+; unused
+	rgb 14,  0, 15
+	rgb 14,  0, 15
+	rgb 14,  0, 15
+	rgb 14,  0, 15
 
 NewYorkDebugGfx:: INCBIN "gfx/cities/new_york_debug.2bpp"
 
@@ -254,9 +257,13 @@ Pals_c7b70::
 	rgb 23, 14, 14
 	rgb  0,  0,  0
 	rgb  0,  0,  0
-; 0xc7ba8
 
-SECTION "Pals_c7bb0", ROMX[$7bb0], BANK[$31]
+; unused
+	rgb  0,  0,  0
+	rgb 23,  7,  7
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+
 Pals_c7bb0::
 	rgb 31,  1,  0
 	rgb 31, 23,  5
@@ -292,9 +299,12 @@ Pals_c7bb0::
 	rgb  0,  0,  0
 	rgb  0,  0,  0
 	rgb  0,  0,  0
-; 0xc7be8
 
-SECTION "Gfx_c7bf0", ROMX[$7bf0], BANK[$31]
+; unused
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+	rgb  0,  0,  0
 
 MiamiMapTilemap:: INCBIN "gfx/maps/miami.tilemap"
 Gfx_c7ff0:: INCBIN "gfx/gfx_c7ff0.2bpp"
@@ -340,9 +350,12 @@ Pals_c9280::
 	rgb  0,  0,  0
 	rgb  0,  0,  0
 	rgb  0,  0,  0
-; 0xc92b8
 
-SECTION "Pals_ca2c0", ROMX[$52c0], BANK[$32]
+; unused
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+	rgb  0,  0,  0
 
 LosAngelesMapGfx:: INCBIN "gfx/maps/los_angeles.2bpp"
 LosAngelesMapTilemap:: INCBIN "gfx/maps/los_angeles.tilemap"
@@ -384,9 +397,12 @@ Pals_ca340::
 	rgb  0,  0,  0
 	rgb  0,  0,  0
 	rgb  0,  0,  0
-; 0xca378
 
-SECTION "LosAngelesMapGfx", ROMX[$6380], BANK[$32]
+; unused
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+	rgb  0,  0,  0
 
 NewYorkMapGfx:: INCBIN "gfx/maps/new_york.2bpp"
 NewYorkMapTilemap:: INCBIN "gfx/maps/new_york.tilemap"
@@ -499,8 +515,7 @@ Pals_cbf70::
 
 Gfx_cbfb0:: INCBIN "gfx/gfx_cbfb0.2bpp"
 Gfx_cbfc0:: INCBIN "gfx/gfx_cbfc0.2bpp"
-; 0xcbfd0
-
+Gfx_cbfd0:: INCBIN "gfx/gfx_cbfd0.2bpp.rnc"
 
 SECTION "Bank33", ROMX, BANK[$33]
 
@@ -539,6 +554,8 @@ FontGfx:: INCBIN "gfx/font.2bpp"
 SECTION "FontCheckmarkGfx", ROMX[$7960], BANK[$33]
 FontCheckboxGfx:: INCBIN "gfx/font_checkbox.2bpp"
 
+Gfx_cfe90:: INCBIN "gfx/gfx_cfe90.2bpp.rnc"
+
 
 SECTION "Bank34", ROMX, BANK[$34]
 
@@ -562,7 +579,7 @@ MainMenuTakeARideOAMMap::
 	db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 	db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-SECTION "MainMenuUndercoverOAMMap", ROMX[$425b], BANK[$34]
+Gfx_d0168:: INCBIN "gfx/gfx_d0168.2bpp.rnc"
 
 MainMenuUndercoverOAMMap::
 	db 00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
@@ -584,7 +601,7 @@ MainMenuUndercoverOAMMap::
 	db 00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 	db 00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-SECTION "MainMenuDrivingGamesOAMMap", ROMX[$44e8], BANK[$34]
+Gfx_d03c3:: INCBIN "gfx/gfx_d03c3.2bpp.rnc"
 
 MainMenuDrivingGamesOAMMap::
 	db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
@@ -606,7 +623,7 @@ MainMenuDrivingGamesOAMMap::
 	db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 	db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-SECTION "MainMenuOptionsOAMMap", ROMX[$473b], BANK[$34]
+Gfx_d0650:: INCBIN "gfx/gfx_d0650.2bpp.rnc"
 
 MainMenuOptionsOAMMap::
 	db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
@@ -628,7 +645,7 @@ MainMenuOptionsOAMMap::
 	db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 	db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-SECTION "MainMenuBestTimesOAMMap", ROMX[$4975], BANK[$34]
+Gfx_d08a3:: INCBIN "gfx/gfx_d08a3.2bpp.rnc"
 
 MainMenuBestTimesOAMMap::
 	db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
@@ -650,7 +667,7 @@ MainMenuBestTimesOAMMap::
 	db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 	db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-SECTION "MainMenuLanguageOAMMap", ROMX[$4ba9], BANK[$34]
+Gfx_d0add:: INCBIN "gfx/gfx_d0add.2bpp.rnc"
 
 MainMenuLanguageOAMMap::
 	db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
@@ -672,7 +689,7 @@ MainMenuLanguageOAMMap::
 	db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 	db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-SECTION "MainMenuCheatsOAMMap", ROMX[$4df5], BANK[$34]
+Gfx_d0d11:: INCBIN "gfx/gfx_d0d11.2bpp.rnc"
 
 MainMenuCheatsOAMMap::
 	db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
@@ -726,7 +743,8 @@ Gfx_d26dd:: INCBIN "gfx/gfx_d26dd.2bpp"
 PersonGfx:: INCBIN "gfx/person.2bpp"
 BoatGfx:: INCBIN "gfx/boat.2bpp"
 
-SECTION "Pals_d2c17", ROMX[$6c17], BANK[$34]
+Gfx_d28dd:: INCBIN "gfx/gfx_d28dd.2bpp.rnc"
+Tilemap_d2b3c:: INCBIN "gfx/bg_d2b3c.tilemap.rnc"
 
 Pals_d2c17::
 	rgb 31, 31, 31
@@ -768,9 +786,10 @@ Pals_d2c17::
 	rgb  0,  0,  0
 	rgb  0,  0,  0
 	rgb  0,  0,  0
-; 0xd2c57
 
-SECTION "Pals_d3567", ROMX[$7567], BANK[$34]
+Gfx_d2c57:: INCBIN "gfx/gfx_d2c57.2bpp.rnc"
+Tilemap_d3407:: INCBIN "gfx/bg_d3407.tilemap.rnc"
+Attrmap_d3543:: INCBIN "gfx/bg_d3543.attrmap.rnc"
 
 Pals_d3567::
 	rgb 31, 31, 31
@@ -812,9 +831,11 @@ Pals_d3567::
 	rgb 23, 23, 23
 	rgb  8,  8,  8
 	rgb  0,  0,  0
-; 0xd35a7
 
-SECTION "Pals_d3e68", ROMX[$7e68], BANK[$34]
+Gfx_d35a7:: INCBIN "gfx/gfx_d35a7.2bpp.rnc"
+Tilemap_d3cb4:: INCBIN "gfx/bg_d3cb4.tilemap.rnc"
+Gfx_d3ddd:: INCBIN "gfx/gfx_d3ddd.2bpp.rnc"
+Attrmap_d3e06:: INCBIN "gfx/bg_d3e06.attrmap.rnc"
 
 Pals_d3e68::
 	rgb 31, 31, 31
@@ -856,12 +877,15 @@ Pals_d3e68::
 	rgb 23, 23, 23
 	rgb  9,  9,  9
 	rgb  0,  0,  0
-; 0xd3ea8
 
+Tilemap_d3ea8:: INCBIN "gfx/bg_d3ea8.tilemap.rnc"
+Attrmap_d3fda:: INCBIN "gfx/bg_d3fda.attrmap.rnc"
 
 SECTION "Bank35", ROMX, BANK[$35]
 
-SECTION "Pals_d4857", ROMX[$4857], BANK[$35]
+Gfx_d4000:: INCBIN "gfx/gfx_d4000.2bpp.rnc"
+Gfx_d47f7:: INCBIN "gfx/gfx_d47f7.2bpp.rnc"
+Attrmap_d4820:: INCBIN "gfx/bg_d4820.attrmap.rnc"
 
 Pals_d4857::
 	rgb  8,  8,  8
@@ -903,9 +927,11 @@ Pals_d4857::
 	rgb  0, 31,  0
 	rgb  0, 31,  0
 	rgb  0, 31,  0
-; 0xd4897
 
-SECTION "Pals_d4dcb", ROMX[$4dcb], BANK[$35]
+Gfx_d4897:: INCBIN "gfx/gfx_d4897.2bpp.rnc"
+Tilemap_d4c9d:: INCBIN "gfx/bg_d4c9d.tilemap.rnc"
+Gfx_d4d7b:: INCBIN "gfx/gfx_d4d7b.2bpp.rnc"
+Attrmap_d4da4:: INCBIN "gfx/bg_d4da4.attrmap.rnc"
 
 Pals_d4dcb::
 	rgb  0,  0,  0
@@ -947,9 +973,10 @@ Pals_d4dcb::
 	rgb  0, 31,  0
 	rgb  0, 31,  0
 	rgb  0, 31,  0
-; 0xd4e0b
 
-SECTION "Pals_d5147", ROMX[$5147], BANK[$35]
+Gfx_d4e0b:: INCBIN "gfx/gfx_d4e0b.2bpp.rnc"
+Tilemap_d5086:: INCBIN "gfx/bg_d5086.tilemap.rnc"
+Gfx_d511e:: INCBIN "gfx/gfx_d511e.2bpp.rnc"
 
 Pals_d5147::
 	rgb 31, 31, 31
@@ -991,9 +1018,11 @@ Pals_d5147::
 	rgb 31,  0, 31
 	rgb 31,  0, 31
 	rgb 31,  0, 31
-; 0xd5187
 
-SECTION "Pals_d5315", ROMX[$5315], BANK[$35]
+Gfx_d5187:: INCBIN "gfx/gfx_d5187.2bpp.rnc"
+Tilemap_d5284:: INCBIN "gfx/bg_d5284.tilemap.rnc"
+Gfx_d52c9:: INCBIN "gfx/gfx_d52c9.2bpp.rnc"
+Attrmap_d52f2:: INCBIN "gfx/bg_d52f2.attrmap.rnc"
 
 Pals_d5315::
 	rgb  8,  8,  8
@@ -1035,9 +1064,11 @@ Pals_d5315::
 	rgb  0, 31,  0
 	rgb  0, 31,  0
 	rgb  0, 31,  0
-; 0xd5355
 
-SECTION "Pals_d589f", ROMX[$589f], BANK[$35]
+Gfx_d5355:: INCBIN "gfx/gfx_d5355.2bpp.rnc"
+Tilemap_d5770:: INCBIN "gfx/bg_d5770.tilemap.rnc"
+Gfx_d584f:: INCBIN "gfx/gfx_d584f.2bpp.rnc"
+Attrmap_d5878:: INCBIN "gfx/bg_d5878.attrmap.rnc"
 
 Pals_d589f::
 	rgb 31, 31, 31
@@ -1079,9 +1110,11 @@ Pals_d589f::
 	rgb 23, 23, 23
 	rgb  8,  8,  8
 	rgb  0,  0,  0
-; 0xd58df
 
-SECTION "Pals_d61a4", ROMX[$61a4], BANK[$35]
+Gfx_d58df:: INCBIN "gfx/gfx_d58df.2bpp.rnc"
+Tilemap_d5ff0:: INCBIN "gfx/bg_d5ff0.tilemap.rnc"
+Gfx_d6119:: INCBIN "gfx/gfx_d6119.2bpp.rnc"
+Attrmap_d6142:: INCBIN "gfx/bg_d6142.attrmap.rnc"
 
 Pals_d61a4::
 	rgb 31, 31, 31
@@ -1123,9 +1156,11 @@ Pals_d61a4::
 	rgb  0,  0,  0
 	rgb  0,  0,  0
 	rgb  0,  0,  0
-; 0xd61e4
 
-SECTION "EnglishHUD", ROMX[$6b1d], BANK[$35]
+Gfx_d61e4:: INCBIN "gfx/gfx_d61e4.2bpp.rnc"
+Tilemap_d6994:: INCBIN "gfx/bg_d6994.tilemap.rnc"
+Gfx_d6ad0:: INCBIN "gfx/gfx_d6ad0.2bpp.rnc"
+Attrmap_d6af9:: INCBIN "gfx/bg_d6af9.attrmap.rnc"
 
 EnglishHUDGfx::
 	INCBIN "gfx/hud/numbers.2bpp"

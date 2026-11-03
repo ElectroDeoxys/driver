@@ -87,16 +87,17 @@ Func_59e:
 	jr nz, .loop_copy
 	ret
 
-; the decompression algorithm is pretty complex
-; it seems to obfuscate the way that command bits
-; are processed and how bytes are copied literally or from lookback
+; this game uses Rob Northen compression
+; (c.f. https://segaretro.org/Rob_Northen_compression)
 Decompress:
+	; skip header bytes
 	ld bc, $12
 	add hl, bc
 	scf
 	ld a, [hli]
+	; ignore first 2 bits
 	adc a
-	add a ; *4 + 2
+	add a
 	jp .next_cmd_bit
 
 .asm_636
