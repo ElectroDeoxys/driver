@@ -361,7 +361,6 @@ LosAngelesMapGfx:: INCBIN "gfx/maps/los_angeles.2bpp"
 LosAngelesMapTilemap:: INCBIN "gfx/maps/los_angeles.tilemap"
 LosAngelesMapAttrmap:: INCBIN "gfx/maps/los_angeles.attrmap"
 
-SECTION "Pals_ca340", ROMX[$6340], BANK[$32]
 Pals_ca340::
 	rgb 31,  1,  0
 	rgb 31, 23,  5
@@ -415,7 +414,6 @@ Car01Gfx:: INCBIN "gfx/cars/car01.2bpp"
 Car02Gfx:: INCBIN "gfx/cars/car02.2bpp"
 Car03Gfx:: INCBIN "gfx/cars/car03.2bpp"
 
-SECTION "Pals_cbec0", ROMX[$7ec0], BANK[$32]
 Pals_cbec0::
 	rgb 28, 28, 28
 	rgb 19, 19, 19
@@ -456,9 +454,48 @@ Pals_cbec0::
 	rgb 12, 12, 12
 	rgb  9,  9,  9
 	rgb  0,  0,  0
-; 0xcbf00
 
-SECTION "Pals_cbf40", ROMX[$7f40], BANK[$32]
+; unreferenced
+Pals_cbf00:
+	rgb 31, 31, 31
+	rgb 23, 23, 23
+	rgb 15, 15, 15
+	rgb  0,  0,  0
+
+	rgb 31, 31, 31
+	rgb 15, 15, 15
+	rgb  9,  9,  9
+	rgb  0,  0,  0
+
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+
+	rgb 31, 25,  0
+	rgb 23, 23, 23
+	rgb 15, 15, 15
+	rgb  0,  0,  0
+
+	rgb 31, 31, 31
+	rgb 23, 23, 23
+	rgb 15, 15, 15
+	rgb  9,  9,  9
+
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+
+	rgb 31, 25,  0
+	rgb 31, 31, 31
+	rgb 23, 23, 23
+	rgb  0,  0,  0
+
+	rgb 23, 23, 23
+	rgb 15, 15, 15
+	rgb  9,  9,  9
+	rgb  0,  0,  0
 
 Tilemap_cbf40::
 	db $00, $01, $02, $03, $04, $05
@@ -528,30 +565,32 @@ Car09Gfx:: INCBIN "gfx/cars/car09.2bpp"
 Car10Gfx:: INCBIN "gfx/cars/car10.2bpp"
 Car11Gfx:: INCBIN "gfx/cars/car11.2bpp"
 
-SECTION "Gfx_cd000", ROMX[$5000], BANK[$33]
 Gfx_cd000:: INCBIN "gfx/gfx_cd000.2bpp"
 Gfx_cd800:: INCBIN "gfx/gfx_cd800.2bpp"
 Tilemap_cdc80:: INCBIN "gfx/bg_cdc80.tilemap"
 Attrmap_cdde8:: INCBIN "gfx/bg_cdde8.attrmap"
 
-SECTION "Gfx_cdf50", ROMX[$5f50], BANK[$33]
 Gfx_cdf50:: INCBIN "gfx/gfx_cdf50.2bpp"
 
-SECTION "Gfx_ce090", ROMX[$6090], BANK[$33]
 Gfx_ce090:: INCBIN "gfx/gfx_ce090.2bpp"
 Tilemap_ce440:: INCBIN "gfx/bg_ce440.tilemap"
 Attrmap_ce5a8:: INCBIN "gfx/bg_ce5a8.attrmap"
 
-SECTION "Gfx_ce710", ROMX[$6710], BANK[$33]
 Gfx_ce710:: INCBIN "gfx/gfx_ce710.2bpp"
 
-SECTION "FontBigGfx", ROMX[$6830], BANK[$33]
+; unused
+INCBIN "gfx/gfx_ce810.2bpp"
+
 FontBigGfx:: INCBIN "gfx/font_big.2bpp"
 
-SECTION "FontGfx", ROMX[$7420], BANK[$33]
+; unused
+INCBIN "gfx/gfx_cf290.2bpp"
+
 FontGfx:: INCBIN "gfx/font.2bpp"
 
-SECTION "FontCheckmarkGfx", ROMX[$7960], BANK[$33]
+; unused
+INCBIN "gfx/gfx_cf950.2bpp"
+
 FontCheckboxGfx:: INCBIN "gfx/font_checkbox.2bpp"
 
 Gfx_cfe90:: INCBIN "gfx/gfx_cfe90.2bpp.rnc"
@@ -714,15 +753,12 @@ MainMenuCheatsOAMMap::
 Gfx_d0f5d:: INCBIN "gfx/gfx_d0f5d.2bpp"
 Gfx_d0f9d:: INCBIN "gfx/gfx_d0f9d.2bpp"
 
-SECTION "CheckpointGfx", ROMX[$505d], BANK[$34]
-
 CheckpointGfx:: INCBIN "gfx/checkpoint.2bpp"
 
 Gfx_d115d:: INCBIN "gfx/gfx_d115d.2bpp"
 Gfx_d119d:: INCBIN "gfx/gfx_d119d.2bpp"
 Gfx_d11dd:: INCBIN "gfx/gfx_d11dd.2bpp"
 
-SECTION "Gfx_d121d", ROMX[$521d], BANK[$34]
 FontTallGfx::  INCBIN "gfx/font_tall.2bpp"
 FontSmallGfx:: INCBIN "gfx/font_small.2bpp"
 
@@ -1203,8 +1239,6 @@ SpanishHUDGfx::
 	INCBIN "gfx/hud/es/hud.2bpp"
 	INCBIN "gfx/hud/es/pause.2bpp"
 
-SECTION "BlackCarPicGfx", ROMX[$4ca0], BANK[$36]
-
 BlackCarPicGfx:: INCBIN "gfx/cars/pics/black_car.2bpp"
 
 Pals_d8fa0::
@@ -1232,9 +1266,22 @@ Pals_d8fa0::
 	rgb  0, 31,  0
 	rgb  0, 31,  0
 	rgb  0, 31,  0
-; 0xd8fc8
 
-SECTION "BrownCarPicGfx", ROMX[$4fe0], BANK[$36]
+; unused
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
 
 BrownCarPicGfx:: INCBIN "gfx/cars/pics/brown_car.2bpp"
 
@@ -1263,9 +1310,22 @@ Pals_d92e0::
 	rgb 17, 11,  0
 	rgb 10,  6,  0
 	rgb 15, 15, 15
-; 0xd9308
 
-SECTION "RedCarPicGfx", ROMX[$5320], BANK[$36]
+; unused
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
 
 RedCarPicGfx:: INCBIN "gfx/cars/pics/red_car.2bpp"
 
@@ -1299,9 +1359,22 @@ Pals_d9650::
 	rgb 25, 25, 25
 	rgb 31, 13, 10
 	rgb 25,  6,  0
-; 0xd9678
 
-SECTION "LimousinePicGfx", ROMX[$5690], BANK[$36]
+; unused
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
 
 LimousinePicGfx:: INCBIN "gfx/cars/pics/limousine.2bpp"
 
@@ -1309,8 +1382,6 @@ Data_d9990::
 	db $00, $00, $01, $00, $02, $00, $03, $00, $04, $00, $05, $00, $06, $00, $07, $00
 	db $08, $00, $09, $00, $0a, $00, $0b, $00, $0c, $00, $0d, $00, $0e, $00, $0f, $00
 	db $10, $00, $11, $00, $12, $00, $13, $00, $14, $00, $15, $00, $16, $00, $17, $00
-
-SECTION "Pals_d99c0", ROMX[$59c0], BANK[$36]
 
 Pals_d99c0::
 	rgb  0,  0,  0
@@ -1337,9 +1408,22 @@ Pals_d99c0::
 	rgb  0, 31,  0
 	rgb  0, 31,  0
 	rgb  0, 31,  0
-; 0xd99e8
 
-SECTION "CopCarPicGfx", ROMX[$5a00], BANK[$36]
+; unused
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
 
 CopCarPicGfx:: INCBIN "gfx/cars/pics/cop_car.2bpp"
 
@@ -1373,9 +1457,22 @@ Pals_d9d30::
 	rgb  0, 31,  0
 	rgb  0, 31,  0
 	rgb  0, 31,  0
-; 0xd9d58
 
-SECTION "TaxiPicGfx", ROMX[$5d70], BANK[$36]
+; unused
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
 
 TaxiPicGfx:: INCBIN "gfx/cars/pics/taxi.2bpp"
 
@@ -1409,9 +1506,23 @@ Pals_da0a0::
 	rgb 18, 18, 17
 	rgb 31, 25,  0
 	rgb 27, 18,  0
-; 0xda0c8
 
-SECTION "Gfx_da0e0", ROMX[$60e0], BANK[$36]
+; unused
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+	rgb  0, 31,  0
+
 Gfx_da0e0:: INCBIN "gfx/gfx_da0e0.2bpp"
 
 Pals_da3a0::
@@ -1439,9 +1550,22 @@ Pals_da3a0::
 	rgb 15, 15, 15
 	rgb  0, 11, 31
 	rgb 25, 25, 25
-; 0xda3c8
 
-SECTION "Gfx_da3e0", ROMX[$63e0], BANK[$36]
+; unused
+	rgb  6,  6,  6
+	rgb 31, 25,  0
+	rgb 20, 17,  4
+	rgb 14, 13,  6
+
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+	rgb  0,  0,  0
 
 Pals_da3e0::
 	rgb 29, 29, 29
@@ -1580,7 +1704,6 @@ SECTION "Bank37", ROMX, BANK[$37]
 BG_dc000:: INCBIN "gfx/bg_dc000.tilemap"
 BG_dc168:: INCBIN "gfx/bg_dc168.attrmap"
 
-SECTION "Gfx_dc2d0", ROMX[$42d0], BANK[$37]
 Gfx_dc2d0:: INCBIN "gfx/gfx_dc2d0.2bpp"
 Gfx_dcad0:: INCBIN "gfx/gfx_dcad0.2bpp"
 BG_dcf80:: INCBIN "gfx/bg_dcf80.tilemap"

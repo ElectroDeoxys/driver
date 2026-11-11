@@ -199,9 +199,19 @@ InitHardwareRegisters:
 	db LOW(rSTAT), STAT_LYC
 	db LOW(rIF),   $00
 	db LOW(rIE),   IE_VBLANK
-; 0xc3
 
-SECTION "CopyHLtoDE", ROM0[$cc]
+; copies bc bytes from hl to de
+; unreferenced
+Func_c3:
+.loop
+	ld a, [hli]
+	ld [de], a
+	inc de
+	dec bc
+	ld a, b
+	or c
+	jr nz, .loop
+	ret
 
 ; copies b bytes from hl to de
 CopyHLtoDE::
