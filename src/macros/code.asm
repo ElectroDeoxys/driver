@@ -55,6 +55,12 @@ MACRO? homecall
 	call \1
 ENDM
 
+MACRO? incc
+	jr nc, :+
+	inc \1
+:
+ENDM
+
 MACRO? wait_ppu
 :
 	ldh a, [rSTAT]
@@ -78,6 +84,13 @@ MACRO? swap_hl_de
 	ld e, l
 	ld d, h
 	pop hl
+ENDM
+
+MACRO? swap_bc_de
+	push bc
+	ld c, e
+	ld b, d
+	pop de
 ENDM
 
 DEF deg EQUS " * 256 / 360"

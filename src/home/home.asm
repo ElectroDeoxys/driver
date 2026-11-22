@@ -608,7 +608,7 @@ Func_1a71:
 	ld a, [wd897]
 	sub $08
 	ld [hli], a
-	ldh a, [hff99]
+	ldh a, [hDefaultLCDC]
 	ld [hli], a
 	jr .asm_1aa6
 .asm_1a9b
@@ -616,7 +616,7 @@ Func_1a71:
 	ld [hli], a
 	ld a, [wCameraY]
 	ld [hli], a
-	ldh a, [hff99]
+	ldh a, [hDefaultLCDC]
 	ld [hli], a
 .asm_1aa6
 	ld a, [wGameMode]
@@ -729,7 +729,7 @@ Func_1b4e:
 	call ClearVRAMTiles
 	call Func_110b
 	call ClearEntities
-	call Func_25e5
+	call ClearCars
 	call Func_3565
 	call Func_1d16
 	call Func_2026
@@ -913,7 +913,7 @@ Func_1c57:
 	ret
 
 Func_1c7b:
-	; exit if not in Credits
+	; exit if in Credits
 	ld a, [wGameMode]
 	cp MODE_CREDITS
 	ret z
@@ -1503,13 +1503,13 @@ Func_2026:
 	ld a, h
 	ld [wMapHeight + 1], a
 	pop hl
-	call Func_2101
+	call GetInitialCameraCoordinates
 	ld a, c
 	ld [wCameraX + 0], a
-	ld [wd7fb], a
+	ld [wd7fb + 0], a
 	ld a, b
 	ld [wCameraX + 1], a
-	ld [wd7fc], a
+	ld [wd7fb + 1], a
 	ld a, e
 	ld [wCameraY + 0], a
 	ld [wd7f9 + 0], a
@@ -1590,7 +1590,10 @@ Func_2026:
 	pop bc
 	ret
 
-Func_2101:
+; output:
+; - bc = camera X
+; - de = camera Y
+GetInitialCameraCoordinates:
 	ld hl, wPlayerCarSpawnX
 	ld de, wda23X
 	ld a, [hli]
@@ -1610,11 +1613,8 @@ Func_2101:
 	xor a
 	ld [wda23Speed + 1], a
 	ld hl, wda23
-	homecall Func_43be
-	push bc
-	ld c, e
-	ld b, d
-	pop de
+	homecall CalculateCameraCoordinates_FromCar
+	swap_bc_de
 	ret
 
 LoadCityPalettesAndTiles:
@@ -1682,16 +1682,16 @@ Func_2185:
 	call Func_21a4
 	ld a, [wd80b]
 	bit 1, h
-	jr z, .asm_2195
+	jr z, .got_bank
 	inc a
 	res 1, h
-.asm_2195
+.got_bank
 	bankswitch
 	add hl, hl
 	add hl, hl
 	add hl, hl
 	add hl, hl
-	add hl, hl
+	add hl, hl ; *32
 	ld a, h
 	add $40
 	ld h, a
@@ -1702,15 +1702,13 @@ Func_2185:
 ; - de = y coordinate
 ; - [hl] = bank
 ; output:
-; - h = ?
-; - l = ?
+; - hl = ?
 Func_21a4:
 	push bc
 	push hl
 
-	; de = %bb_yyyyy_zzzzz
-	; where %bb is added to [hl] to get the bank number
-	; and %yyyyy is row number
+	; each bank holds data for $800 pixel rows
+	; switch to correct bank (bank += (y >> 11))
 	ld a, d
 	rrca
 	rrca
@@ -1718,6 +1716,8 @@ Func_21a4:
 	and $03
 	add [hl]
 	bankswitch
+
+	; h = (y / 32)
 	ld a, d
 	and $07
 	ld h, a
@@ -1728,7 +1728,7 @@ Func_21a4:
 	add hl, hl
 	add hl, hl
 
-	; bc = %xxxxxxxx_zzzzz
+	; l = (x / 32)
 	ld a, c
 	swap a
 	rrca
@@ -1740,10 +1740,9 @@ Func_21a4:
 	add a
 	and $f8
 	or c
-
 	add l
 	ld l, a
-	; hl = %yyyyyxxxxxxxx
+
 	ld a, $40
 	add h
 	ld h, a
@@ -1755,15 +1754,20 @@ Func_21a4:
 	ld a, [hl]
 	add $04
 	bankswitch
+
+	; hl = (y / 32) << 6
 	ld h, d
 	ld a, e
 	and $e0
 	ld l, a
 	add hl, hl
-	; hl = ((de & $ffe0) << 1)
+
+	; hl += $4000
 	ld a, $40
 	add h
 	ld h, a
+
+	; hl += (x / 8)
 	ld a, b
 	add a
 	bit 7, c
@@ -1772,6 +1776,7 @@ Func_21a4:
 .asm_21ee
 	add l
 	ld l, a
+
 	ld a, c
 	swap a
 	rrca
@@ -1798,14 +1803,14 @@ Func_21a4:
 .asm_220f
 	ld a, [hl]
 .asm_2210
-	and $03
+	and %11
 	ld h, a
 	pop af
 	ld l, a
 	ret
 
 Func_2216:
-	ld hl, wCameraY
+	ld hl, wCameraCoords
 	ld e, [hl]
 	inc hl
 	ld d, [hl]
@@ -1813,20 +1818,22 @@ Func_2216:
 	ld c, [hl]
 	inc hl
 	ld b, [hl]
+
 	ld a, c
 	rrca
 	rrca
-	rrca
+	rrca ; /8
 	and $1f
 	ld [wd801], a
 	ld a, e
 	rrca
 	rrca
-	rrca
+	rrca ; /8
 	and $1f
 	ld [wd802], a
+
 	ld a, $11
-.asm_2234
+.loop
 	push af
 	push bc
 	push de
@@ -1839,7 +1846,7 @@ Func_2216:
 	add_de
 	pop af
 	dec a
-	jr nz, .asm_2234
+	jr nz, .loop
 	ld a, $ef
 	jp Func_2255
 
@@ -1885,46 +1892,47 @@ Func_225d:
 	jr nz, .asm_227a
 	ld a, c
 	and $e0
-	add $20
+	add 4 * TILE_WIDTH
 	ld c, a
-	jr nc, .asm_228f
-	inc b
+	incc b
 .asm_228f
 	call Func_230c
 	ld a, $04
 .asm_2294
 	ld [wd804], a
 	call Func_22f5
-	cp $15
-	jr z, .asm_22a9
+	cp SCREEN_WIDTH + 1
+	jr z, .copy_to_vram
 	ld a, [wd804]
 	dec a
 	jr nz, .asm_2294
-	ld a, $20
+	ld a, 4 * TILE_WIDTH
 	add_bc
 	jr .asm_228f
-.asm_22a9
+.copy_to_vram
+	; tiles
 	ld de, wGfxBuffer
-	call Func_22c2
+	call .CopyToVRAM
+	; attributes
 	ld a, BANK("VRAM1")
 	vramswitch
-	ld de, wGfxBuffer + $15
-	call Func_22c2
+	ld de, wGfxBuffer + (SCREEN_WIDTH + 1)
+	call .CopyToVRAM
 	ld a, BANK("VRAM0")
 	vramswitch
 	ret
 
-Func_22c2:
+.CopyToVRAM:
 	ld a, [wd801]
 	cp $0c
 	jr c, .asm_22ea
-	ld l, a
+	ld l, a ; x
 	ld a, $20
 	sub l
 	ld c, a
-	ld b, $01
+	ld b, 1 ; rows
 	ld a, [wd802]
-	ld h, a
+	ld h, a ; y
 	push bc
 	push de
 	call CopyBGMapBox_ToCoordinate
@@ -1932,18 +1940,19 @@ Func_22c2:
 	pop bc
 	ld a, c
 	add_de
-	ld a, $15
+	ld a, SCREEN_WIDTH + 1
 	sub c
 	ld c, a
-	ld l, $00
+	ld l, 0 ; x
 	ld a, [wd802]
-	ld h, a
+	ld h, a ; y
 	jp CopyBGMapBox_ToCoordinate
+
 .asm_22ea
-	ld bc, $115
-	ld l, a
+	lb bc, 1, SCREEN_WIDTH + 1
+	ld l, a ; x
 	ld a, [wd802]
-	ld h, a
+	ld h, a ; y
 	jp CopyBGMapBox_ToCoordinate
 
 Func_22f5:
@@ -1952,11 +1961,13 @@ Func_22f5:
 	ld a, [wd803]
 	add_de
 	ld a, [hli]
-	ld [de], a
-	ld a, $15
+	ld [de], a ; tile ID
+	ld a, SCREEN_WIDTH + 1
 	add_de
 	ld a, [hli]
-	ld [de], a
+	ld [de], a ; attributes
+
+	; increment wd803
 	ld de, wd803
 	ld a, [de]
 	inc a
@@ -1964,6 +1975,9 @@ Func_22f5:
 	pop de
 	ret
 
+; input:
+; - bc = x coordinate
+; - de = y coordinate
 Func_230c:
 	call Func_2185
 	ld a, e
@@ -2000,8 +2014,7 @@ Func_2315:
 	and $e0
 	add $20
 	ld e, a
-	jr nc, .asm_2345
-	inc d
+	incc d
 .asm_2345
 	call Func_23c6
 	ld a, $04
@@ -2053,7 +2066,7 @@ Func_2378:
 	ld l, a
 	jp CopyBGMapBox_ToCoordinate
 .asm_23a0
-	ld bc, $1101
+	lb bc, 17, 1
 	ld h, a
 	ld a, [wd801]
 	ld l, a
@@ -2080,6 +2093,9 @@ Func_23ab:
 	pop de
 	ret
 
+; input:
+; - bc = x coordinate
+; - de = y coordinate
 Func_23c6:
 	call Func_2185
 	ld a, c
@@ -2373,16 +2389,16 @@ Func_2558::
 	call Func_21a4
 	ld a, [wd80d]
 	bit 1, h
-	jr z, .asm_256d
+	jr z, .got_bank
 	inc a
 	res 1, h
-.asm_256d
+.got_bank
 	bankswitch
 	add hl, hl
 	add hl, hl
 	add hl, hl
 	add hl, hl
-	add hl, hl
+	add hl, hl ; *32
 	ld a, h
 	add $40
 	ld h, a
@@ -2428,11 +2444,11 @@ GetCityGfxPointer:
 .Miami:
 	dba Pals_c5320
 	dba MiamiGfx
-	db $1a, $06
+	db BANK(MiamiMapStructures), BANK(MiamiMap)
 
 	dba Pals_c5450
 	dba MiamiDebugGfx
-	db $1c, $0b
+	db BANK(MiamiDebugMapStructures), BANK(MiamiDebugMap)
 
 	; width, height
 	dw 8192, 8192
@@ -2440,11 +2456,11 @@ GetCityGfxPointer:
 .LosAngeles:
 	dba Pals_c6800
 	dba LosAngelesGfx
-	db $1e, $10
+	db BANK(LosAngelesMapStructures), BANK(LosAngelesMap)
 
 	dba Pals_c6930
 	dba LosAngelesDebugGfx
-	db $20, $15
+	db BANK(LosAngelesDebugMapStructures), BANK(LosAngelesDebugMap)
 
 	; width, height
 	dw 8192, 8192
@@ -2452,16 +2468,16 @@ GetCityGfxPointer:
 .NewYork:
 	dba Pals_c7a40
 	dba NewYorkGfx
-	db $2c, $22
+	db BANK(NewYorkMapStructures), BANK(NewYorkMap)
 
 	dba Pals_c7b70
 	dba NewYorkDebugGfx
-	db $2e, $27
+	db BANK(NewYorkDebugMapStructures), BANK(NewYorkDebugMap)
 
 	; width, height
 	dw 8192, 8192
 
-Func_25e5:
+ClearCars:
 	ld b, MAX_NUM_CARS
 	ld hl, wCars
 	ld de, CAR_STRUCT_SIZE
@@ -4889,7 +4905,7 @@ Func_332a:
 .asm_3363
 	call Func_33a2
 .asm_3366
-	ld hl, wCameraY
+	ld hl, wCameraCoords
 	ld de, wdb81
 	ld a, [hli]
 	ld [de], a
@@ -4945,7 +4961,7 @@ Func_33a2:
 	jp Func_342f
 
 Func_33b4:
-	ld hl, wCameraY
+	ld hl, wCameraCoords
 	ld e, [hl]
 	inc hl
 	ld d, [hl]
@@ -5695,7 +5711,7 @@ Func_3798:
 	add_hl
 	ld a, [hl]
 	add a
-	ld hl, $3872
+	ld hl, Data_3872
 	add_hl
 	ld c, [hl]
 	inc hl
@@ -5831,5 +5847,18 @@ Data_3864:
 	db $04, $04, $04, $02, $02, $03, $00, $02
 	db $05, $02, $02, $03, $02, $02
 
-	db $00, $ff, $40, $ff, $00, $ff, $00, $ff, $c0, $fe, $00, $fd, $00, $ff, $40, $ff
-	db $40, $ff, $00, $ff, $00, $ff, $00, $ff, $c0, $fe, $00
+Data_3872:
+	dw -$100
+	dw  -$c0
+	dw -$100
+	dw -$100
+	dw -$140
+	dw -$300
+	dw -$100
+	dw  -$c0
+	dw  -$c0
+	dw -$100
+	dw -$100
+	dw -$100
+	dw -$140
+	db $00

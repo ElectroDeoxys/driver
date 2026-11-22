@@ -54,9 +54,7 @@ Func_4057:
 	ld a, e
 	add c
 	ld [hli], a
-	jr nc, .asm_4061
-	inc b
-.asm_4061
+	incc b
 	ld a, d
 	add b
 	ld [hl], a
@@ -584,16 +582,16 @@ Func_42e1::
 	add_hl
 .asm_4372
 	ld a, l
-	ld [wd7fb], a
+	ld [wd7fb + 0], a
 	ld a, h
-	ld [wd7fc], a
+	ld [wd7fb + 1], a
 .asm_437a
 	ld a, 1
 	call YieldEntityUpdate
 	jp .asm_42f9
 
 Func_4382:
-	call Func_43bb
+	call CalculateCameraCoordinates_FromEntity
 	ld hl, wCameraY
 	call Func_43ac
 	ld a, l
@@ -609,9 +607,9 @@ Func_4382:
 	ld a, l
 	ld [wd80a], a
 	ld a, c
-	ld [wd7fb], a
+	ld [wd7fb + 0], a
 	ld a, b
-	ld [wd7fc], a
+	ld [wd7fb + 1], a
 	ret
 
 Func_43ac:
@@ -626,26 +624,40 @@ Func_43ac:
 	ld l, $7f
 	ret
 
-Func_43bb:
+; outputs camera coordinates given wEntityPtr
+; it takes into account its direction, so that
+; the camera is positioned 24 pixels ahead of it
+; (or behind it in case speed is negative)
+; output:
+; - bc = camera Y
+; - de = camera X
+CalculateCameraCoordinates_FromEntity:
 	call GetEntityCarPtr
-Func_43be::
+;	fallthrough
+
+; input:
+; - hl = Car*
+; output:
+; - bc = camera Y
+; - de = camera X
+CalculateCameraCoordinates_FromCar::
 	ld a, CARSTRUCT_SPEED + 1
 	call GetStructByte_A
 	and $80
-	jr z, .asm_43cc
+	jr z, .positive_speed
 	call Func_29e0
-	jr .asm_43cf
-.asm_43cc
+	jr .got_components
+.positive_speed
 	call CalculateCarDirectionComponents
-.asm_43cf
+.got_components
 	push hl
 	ld h, b
 	ld l, c
-	call Func_4436
+	call .MultiplyBy24IfNotCredits
 	ld c, h
 	ld h, d
 	ld l, e
-	call Func_4436
+	call .MultiplyBy24IfNotCredits
 	ld e, h
 	pop hl
 	ld b, $00
@@ -718,7 +730,7 @@ Func_43be::
 .asm_4435
 	ret
 
-Func_4436:
+.MultiplyBy24IfNotCredits:
 	ld a, [wGameMode]
 	cp MODE_CREDITS
 	ret z
@@ -729,7 +741,7 @@ Func_4436:
 	ld d, h
 	ld e, l
 	add hl, hl
-	add hl, de
+	add hl, de ; *24
 	pop de
 	ret
 
@@ -2307,9 +2319,7 @@ Func_4d5f:
 	ld a, [hl]
 	add c
 	ld [hli], a
-	jr nc, .asm_4d71
-	inc b
-.asm_4d71
+	incc b
 	ld a, [hl]
 	add b
 	ld [hl], a
@@ -2358,9 +2368,7 @@ Func_4da3:
 	ld a, [hl]
 	sub e
 	ld [hli], a
-	jr nc, .asm_4db2
-	inc d
-.asm_4db2
+	incc d
 	ld a, [hl]
 	sub d
 	ld [hli], a
@@ -2713,9 +2721,7 @@ Func_4fe8:
 	and $f8
 	add $08
 	ld e, a
-	jr nc, .asm_5029
-	inc d
-.asm_5029
+	incc d
 	ld h, d
 	ld l, e
 	pop bc
@@ -2885,9 +2891,7 @@ Func_5110:
 	and $f8
 	add $08
 	ld c, a
-	jr nc, .asm_5151
-	inc b
-.asm_5151
+	incc b
 	ld h, b
 	ld l, c
 	pop bc

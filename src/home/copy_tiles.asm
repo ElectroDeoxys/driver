@@ -71,6 +71,13 @@ SafeCopyFarTiles::
 	bankswitch
 	ret
 
+; copies data from de to coords given in hl
+; in shape of box with dimensions bxc
+; input:
+; - l = x tile coordinate (0 - 31)
+; - h = y tile coordinate (0 - 31)
+; - de = bg map data
+; - (b, c) = (rows, columns)
 CopyBGMapBox_ToCoordinate::
 	call CoordinateToBGMapPtr
 ;	falltrough

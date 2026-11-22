@@ -27,7 +27,7 @@ hBootUpA:: db ; ff94
 ; these are applied in Stat and V-Blank interrupts
 hLCDSettings:: lcd_struct hLCDSettings ; ff95
 
-hff99:: db ; ff99
+hDefaultLCDC:: db ; ff99
 hff9a:: db ; ff9a
 hff9b:: db ; ff9b
 

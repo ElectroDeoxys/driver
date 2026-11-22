@@ -21,9 +21,7 @@ Func_109f:
 	add [hl]
 	ld [hli], a
 	ld a, b
-	jr nc, .asm_10a6
-	inc a
-.asm_10a6
+	incc a
 	add [hl]
 	ld [hld], a
 	ret
@@ -40,9 +38,7 @@ Func_10b0:
 	add [hl]
 	ld [hli], a
 	ld a, d
-	jr nc, .asm_10b7
-	inc a
-.asm_10b7
+	incc a
 	add [hl]
 	ld [hld], a
 	ret

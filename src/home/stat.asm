@@ -103,7 +103,7 @@ Func_4c6:
 	xor a
 	ld [hli], a  ; scroll X
 	ld [hli], a  ; scroll y
-	ldh a, [hff99]
+	ldh a, [hDefaultLCDC]
 	ld [hli], a  ; lcdc
 	ld [hl], $ff ; lyc
 	ret
@@ -117,7 +117,7 @@ Func_501:
 	ld [hli], a
 	ldh a, [hff9a]
 	ld [hli], a
-	ldh a, [hff99]
+	ldh a, [hDefaultLCDC]
 	ld [hli], a
 	ld [hl], $ff
 	ret

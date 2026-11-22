@@ -202,11 +202,9 @@ wNumCopiedTiles:: db ; d7f7
 wNumTilesToPush:: db ; d7f8
 
 wd7f9:: dw ; d7f9
+wd7fb:: dw ; d7fb
 
-wd7fb:: db ; d7fb
-
-wd7fc:: db ; d7fc
-
+wCameraCoords::
 wCameraY:: dw ; d7fd
 wCameraX:: dw ; d7ff
 
@@ -227,11 +225,8 @@ wd809:: db ; d809
 wd80a:: db ; d80a
 
 wd80b:: db ; d80b
-
 wd80c:: db ; d80c
-
 wd80d:: db ; d80d
-
 wd80e:: db ; d80e
 
 wd80f:: ds $f ; d80f

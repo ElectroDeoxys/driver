@@ -94,7 +94,7 @@ Func_1186:
 	ld d, h
 	ld e, l
 
-	ld hl, wCameraY
+	ld hl, wCameraCoords
 	ld a, [de] ; SPRITESTRUCT_Y
 	sub [hl] ; wCameraY
 	ld b, a

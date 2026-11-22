@@ -2060,7 +2060,7 @@ Func_8dcb:
 	xor a
 	ld [hli], a ; SCX
 	ld [hli], a ; SCY
-	ldh a, [hff99]
+	ldh a, [hDefaultLCDC]
 	ld [hli], a ; LCDC
 	ld a, $ff
 	ld [hl], a ; LYC
@@ -2388,11 +2388,11 @@ Func_9030:
 	xor a
 	ld [hli], a
 	ld [hli], a
-	ldh a, [hff99]
+	ldh a, [hDefaultLCDC]
 	ld [hli], a
 	ld de, wdc21
-	ldh a, [hff99]
-	ld c, a
+	ldh a, [hDefaultLCDC]
+	ld c, a ; useless
 	ld c, $28
 	ld b, $02
 .asm_9046
@@ -2402,7 +2402,7 @@ Func_9030:
 	ld [hli], a
 	ld a, $58
 	ld [hli], a
-	ldh a, [hff99]
+	ldh a, [hDefaultLCDC]
 	ld [hli], a
 	ld a, c
 	add $20
@@ -4097,7 +4097,7 @@ Func_9a2c:
 	xor a
 	ld [hli], a ; SCX
 	ld [hli], a ; SCY
-	ldh a, [hff99]
+	ldh a, [hDefaultLCDC]
 	ld [hli], a ; LCDC
 	ld a, [wdbfa]
 	and a
@@ -4142,10 +4142,10 @@ Func_9a2c:
 	xor a
 	ld [hli], a
 	ld [hli], a
-	ldh a, [hff99]
+	ldh a, [hDefaultLCDC]
 	ld [hli], a
 .asm_9a80
-	ldh a, [hff99]
+	ldh a, [hDefaultLCDC]
 	call Func_988e
 	ld a, $ff
 	ld [hl], a
@@ -5214,7 +5214,7 @@ Func_a11c:
 	xor a
 	ld [hli], a
 	ld [hli], a
-	ldh a, [hff99]
+	ldh a, [hDefaultLCDC]
 	ld [hli], a
 	ld a, [wdbfa]
 	and a
@@ -5232,10 +5232,10 @@ Func_a11c:
 	xor a
 	ld [hli], a
 	ld [hli], a
-	ldh a, [hff99]
+	ldh a, [hDefaultLCDC]
 	ld [hli], a
 .asm_a143
-	ldh a, [hff99]
+	ldh a, [hDefaultLCDC]
 	call Func_988e
 	ld a, $ff
 	ld [hl], a
@@ -5469,7 +5469,7 @@ Func_a2cd:
 	xor a
 	ld [hli], a
 	ld [hli], a
-	ldh a, [hff99]
+	ldh a, [hDefaultLCDC]
 	ld [hli], a
 	ld a, [wdbfa]
 	and a
@@ -5487,10 +5487,10 @@ Func_a2cd:
 	xor a
 	ld [hli], a
 	ld [hli], a
-	ldh a, [hff99]
+	ldh a, [hDefaultLCDC]
 	ld [hli], a
 .asm_a2f4
-	ldh a, [hff99]
+	ldh a, [hDefaultLCDC]
 	call Func_988e
 	ld a, $ff
 	ld [hl], a

@@ -74,7 +74,7 @@ EmptyScreen::
 	jp ClearBGMap
 
 Func_333:
-	ldh a, [hff99]
+	ldh a, [hDefaultLCDC]
 	or LCDC_BG_ON | LCDC_ON
 	ldh [rLCDC], a
 	ret

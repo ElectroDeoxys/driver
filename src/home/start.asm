@@ -71,7 +71,8 @@ Func_1b5:
 	ld [wBufferedVirtualOAM], a
 
 	ld a, LCDC_OBJ_ON | LCDC_OBJ_16
-	ldh [hff99], a
+	ldh [hDefaultLCDC], a
+
 	call Func_4c6
 
 	ld a, TRUE
