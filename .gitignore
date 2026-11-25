@@ -21,8 +21,11 @@
 *.sn*
 
 # converted image data
-*.1bpp
 *.2bpp
+
+# city map data
+src/data/maps/regular/*.bin
+src/data/maps/debug/*.bin
 
 # *disasm.py output file
 *output.asm

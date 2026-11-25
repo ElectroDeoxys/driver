@@ -4,8 +4,9 @@ CC := gcc
 CFLAGS := -O3 -std=c17 -Wall -Wextra -pedantic
 
 tools := \
-	gfx \
-	scan_includes
+	city_map \
+	scan_includes \
+	gfx
 
 all: $(tools)
 	@:

@@ -38,7 +38,8 @@ all: $(rom) compare
 driver: $(rom) compare
 
 clean: tidy
-	find src/gfx \( -iname '*.1bpp' -o -iname '*.2bpp' \) -delete
+	find src/gfx -iname '*.2bpp' -delete
+	find src/data/maps/ \( -iname '*_low.bin' -o -iname '*_high.bin' \) -delete
 
 tidy:
 	rm -f $(rom) $(rom_obj) $(rom:.gbc=.map) $(rom:.gbc=.sym) src/rgbdscheck.o
@@ -114,3 +115,10 @@ src/gfx/cars/pics/%.2bpp: tools/gfx += --interleave --png=$<
 	$(RGBGFX) $(rgbgfx) -o $@ $<
 	$(if $(tools/gfx),\
 		tools/gfx $(tools/gfx) -o $@ $@)
+
+### city maps
+
+%_low.bin: %.city
+	tools/city_map --low $*_low.bin --high $*_high.bin $<
+
+%_high.bin: ;
