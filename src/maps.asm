@@ -50,7 +50,7 @@ SECTION "Bank1a", ROMX
 MiamiMapStructures::
 INCBIN "data/maps/regular/structures/miami.bin", $0000, $4000
 SECTION "Bank1b", ROMX
-INCBIN "data/maps/regular/structures/miami.bin", $4000, $4000
+INCBIN "data/maps/regular/structures/miami.bin", $4000
 
 SECTION "Bank1c", ROMX
 MiamiDebugMapStructures::
@@ -62,7 +62,7 @@ SECTION "Bank1e", ROMX
 LosAngelesMapStructures::
 INCBIN "data/maps/regular/structures/los_angeles.bin", $0000, $4000
 SECTION "Bank1f", ROMX
-INCBIN "data/maps/regular/structures/los_angeles.bin", $4000, $4000
+INCBIN "data/maps/regular/structures/los_angeles.bin", $4000
 
 SECTION "Bank20", ROMX
 LosAngelesDebugMapStructures::
@@ -98,7 +98,7 @@ SECTION "Bank2c", ROMX
 NewYorkMapStructures::
 INCBIN "data/maps/regular/structures/new_york.bin", $0000, $4000
 SECTION "Bank2d", ROMX
-INCBIN "data/maps/regular/structures/new_york.bin", $4000, $4000
+INCBIN "data/maps/regular/structures/new_york.bin", $4000
 
 SECTION "Bank2e", ROMX
 NewYorkDebugMapStructures::
