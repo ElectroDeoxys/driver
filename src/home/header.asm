@@ -11,7 +11,6 @@ JumpTable::
 	ld h, [hl]
 	ld l, a
 	jp hl
-; 0x7
 
 SECTION "RST08", ROM0
 
@@ -24,13 +23,11 @@ GetPointer::
 	ld h, [hl]
 	ld l, a
 	ret
-; 0xe
 
 SECTION "RST10", ROM0
 
 DoFrame:
 	jp _DoFrame
-; 0x13
 
 SECTION "RST18", ROM0
 
@@ -41,7 +38,6 @@ AddHL::
 	ret nc
 	inc h
 	ret
-; 0x1d
 
 SECTION "RST20", ROM0
 
@@ -54,7 +50,6 @@ SubHL::
 	ret c
 	dec h
 	ret
-; 0x27
 
 SECTION "RST28", ROM0
 
@@ -65,7 +60,6 @@ AddDE::
 	ret nc
 	inc d
 	ret
-; 0x2d
 
 SECTION "RST30", ROM0
 
@@ -76,7 +70,6 @@ DisableLCD::
 	ret nc ; lcd off
 	ldh a, [rIE]
 	jr _DisableLCD
-; 0x38
 
 SECTION "RST38", ROM0
 
@@ -87,25 +80,21 @@ AddBC::
 	ret nc
 	inc b
 	ret
-; 0x3d
 
 SECTION "VBlank", ROM0
 
 VBlank:
 	jp _VBlank
-; 0x43
 
 SECTION "Stat", ROM0
 
 Stat:
 	jp _Stat
-; 0x4b
 
 SECTION "Timer", ROM0
 
 Timer:
 	jp _Timer
-; 0x53
 
 SECTION "Serial", ROM0
 
@@ -243,11 +232,12 @@ _DoFrame:
 	pop hl
 	pop af
 	ret
-; 0xf1
 
-SECTION "Start", ROM0
+SECTION "Start", ROM0[$0100]
 
 Start:
 	nop
 	jp _Start
-; 0x104
+
+; The Game Boy cartridge header data is patched over by rgbfix
+	ds $0150 - @, $00
