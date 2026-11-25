@@ -1,16 +1,17 @@
 .PHONY: all clean
 
 CC := gcc
-CFLAGS := -g -std=c99 -Wall -Wextra -pedantic
+CFLAGS := -O3 -std=c17 -Wall -Wextra -pedantic
 
-tools := scan_includes gfx
+tools := \
+	gfx \
+	scan_includes
 
 all: $(tools)
 	@:
 
 clean:
-	rm -f $(tools)
+	$(RM) $(tools)
 
-gfx: common.h
-%: %.c
+%: %.c common.h
 	$(CC) $(CFLAGS) -o $@ $<
