@@ -1,0 +1,2367 @@
+InitAudio_@::
+	jp _InitAudio_@
+
+Func_f8003_@::
+	jp Func_f80f2_@
+
+; input:
+; - hl = ?
+Func_f8006_@::
+	jp Func_f812e_@
+
+; unreferenced
+Func_f8009_@:
+	jp Func_f8155_@
+
+Func_f800c_@::
+	jp Func_f8159_@
+
+Func_f800f_@::
+	jp Func_f8186_@
+
+Func_f8012_@::
+	jp Func_f81aa_@
+
+Func_f8015_@::
+	jp Func_f81c4_@
+
+; input:
+; - a = ?
+; unreferenced
+Func_f8018_@:
+	jp Func_f81d6_@
+
+; copies bc bytes from hl to de
+; unreferenced
+Func_f801b_@:
+	inc b
+	inc c
+	jr .start
+.loop
+	ld a, [hli]
+	ld [de], a
+	inc de
+.start
+	dec c
+	jr nz, .loop
+	dec b
+	jr nz, .loop
+	ret
+
+; multiplies a by de and outputs result in hl
+ATimesDE_@:
+	ld hl, 0
+.loop
+	srl a
+	jr nc, .skip
+	add hl, de
+.skip
+	ret z
+	sla e
+	rl d
+	jr .loop
+
+; multiplies a by c and outputs result in a
+; both c and b must be < 0x10
+ATimesC_@:
+	ld b, a
+	xor a
+	srl c
+	ret z
+	jr nc, .asm_f8040
+	ld a, b
+.asm_f8040
+	sla b
+	srl c
+	ret z
+	jr nc, .asm_f8048
+	add b
+.asm_f8048
+	sla b
+	srl c
+	ret z
+	jr nc, .asm_f8050
+	add b
+.asm_f8050
+	sla b
+	srl c
+	ret nc
+	add b
+	ret
+
+ClearMemory_Audio_@:
+	ld e, 0
+.loop
+	ld [hl], e
+	inc hl
+	dec bc
+	ld a, b
+	or c
+	jr nz, .loop
+	ret
+
+_InitAudio_@:
+	; clear audio tracks RAM
+	ld hl, wAudioTracks
+	ld bc, NUM_AUDIO_TRACKS * AUDIO_TRACK_STRUCT_SIZE
+	call ClearMemory_Audio_@
+
+	; clear audio channels RAM
+	ld hl, wAudioChannels
+	ld bc, NUM_AUDIO_CHANNELS * AUDIO_CHANNEL_STRUCT_SIZE
+	call ClearMemory_Audio_@
+
+	xor a
+	ld hl, wc525
+	ld [hli], a
+	ld [hli], a
+	ld [hl], a
+	ld hl, wc529
+	ld [hli], a
+	ld [hl], a
+	ld [wc52b], a
+
+	ld a, 0.47q8
+	call Func_f8520_@
+	ld a, l
+	ld [wc523 + 0], a
+	ld a, h
+	ld [wc523 + 1], a
+
+	ld a, 0.47q8
+	call Func_f8520_@
+	ld a, l
+	ld [wc527 + 0], a
+	ld a, h
+	ld [wc527 + 1], a
+
+	ld a, AUDENA_CH1_ON | AUDENA_CH2_ON | AUDENA_CH3_ON | AUDENA_CH4_ON | AUDENA_ON
+	ldh [rAUDENA], a
+
+	ld a, AUDVOL_RIGHT | AUDVOL_LEFT
+	ldh [rAUDVOL], a
+	xor a
+	ldh [rAUDTERM], a
+
+	; init channel 1
+	ld a, AUD1SWEEP_DOWN
+	ldh [rAUD1SWEEP], a
+	ld a, AUD1LEN_DUTY_50
+	ldh [rAUD1LEN], a
+	xor a
+	ldh [rAUD1ENV], a
+	ldh [rAUD1HIGH], a
+
+	; init channel 2
+	ld a, AUD2LEN_DUTY_50
+	ldh [rAUD2LEN], a
+	xor a
+	ldh [rAUD2ENV], a
+	ldh [rAUD2HIGH], a
+
+	; init channel 4
+	xor a
+	ldh [rAUD4LEN], a
+	ldh [rAUD4ENV], a
+	ldh [rAUD4GO], a
+	ldh [rAUD4POLY], a
+
+	; init channel 3
+	ldh [rAUD3ENA], a
+	ldh [rAUD3HIGH], a
+	ldh [rAUD3LEN], a
+	ldh [rAUD3LEVEL], a
+
+	ld hl, .WaveSample
+	ld c, LOW(_AUD3WAVERAM)
+	ld b, AUD3WAVE_SIZE
+.loop_copy_wave_sample
+	ld a, [hli]
+	ld [$ff00+c], a
+	inc c
+	dec b
+	jr nz, .loop_copy_wave_sample
+
+	ld a, AUD3ENA_ON
+	ldh [rAUD3ENA], a
+	ldh [rAUD3HIGH], a
+	ret
+
+.WaveSample:
+	; square wave with two cycles
+	dn 15, 15, 15, 15, 15, 15, 15, 15,  0,  0,  0,  0,  0,  0,  0,  0, 15, 15, 15, 15, 15, 15, 15, 15,  0,  0,  0,  0,  0,  0,  0,  0
+
+Func_f80f2_@:
+	xor a
+	ld [wc4b0], a
+
+	ld hl, wc523
+	ld a, [hli] ; wc523
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	ld a, [hl] ; wc525
+	add e
+	ld [hli], a
+	ld a, [hl]
+	adc d
+	ld [hli], a
+
+	ld a, [hli] ; wc527
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	ld a, [hl] ; wc529
+	add e
+	ld [hli], a
+	ld a, [hl]
+	adc d
+	ld [hl], a
+
+	xor a
+	ld [wc4b0], a
+	ldh [hTrackIndex], a
+	ldh [hChannelMixing], a
+	ld a, [wc52b]
+	and $01
+	jr nz, .apply_term
+	call Func_f8232_@
+	call UpdateChannels_@
+.apply_term
+	ldh a, [hChannelMixing]
+	ldh [rAUDTERM], a
+	xor a
+	ld [wc525 + 1], a
+	ld [wc52a], a
+	ret
+
+Func_f812e_@:
+	push hl
+	push hl
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	ld a, [hli]
+	ld c, a
+	ld a, [hli]
+	ld b, a
+	ld a, l
+	ld [wc521 + 0], a
+	ld a, h
+	ld [wc521 + 1], a
+	pop hl
+	add hl, de
+	ld a, l
+	ld [wc51f + 0], a
+	ld a, h
+	ld [wc51f + 1], a
+	pop hl
+	add hl, bc
+	ld a, l
+	ld [wc51d + 0], a
+	ld a, h
+	ld [wc51d + 1], a
+	ret
+
+Func_f8155_@:
+	ld a, [wc4b0]
+	ret
+
+; input:
+; - a = entry in wc51d
+Func_f8159_@:
+	ld b, $ff
+	ldh [hff90], a
+	ld e, a
+	ld d, $00
+	ld hl, wc51d
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	push hl
+	add hl, de
+	add hl, de
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	pop hl
+	add hl, de
+	ld d, h
+	ld e, l
+	ld c, [hl] ; num of tracks
+.loop_tracks
+	inc hl
+	inc hl
+	push hl
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	add hl, de
+	push de
+	rrc b
+	push bc
+	call c, InitTrack_@
+	pop bc
+	pop de
+	pop hl
+	dec c
+	jr nz, .loop_tracks
+	ret
+
+; input:
+; - a = ?
+Func_f8186_@:
+	ld e, a
+	ld hl, wAudioTracks + AUDIO_TRACK_FLAGS
+	ld b, NUM_AUDIO_TRACKS
+.loop_tracks
+	bit TRACKF_ACTIVE_F, [hl]
+	jr z, .next_track
+	ld c, l
+	ld a, AUDIO_TRACK_UNK0D - AUDIO_TRACK_FLAGS
+	add l
+	ld l, a
+	ld a, [hl] ; AUDIO_TRACK_UNK0D
+	ld l, c
+	cp e
+	jr nz, .next_track
+	res TRACKF_ACTIVE_F, [hl] ; AUDIO_TRACK_FLAGS
+	ld a, NUM_AUDIO_TRACKS
+	sub b
+	call Func_f8796_@
+.next_track
+	ld a, AUDIO_TRACK_STRUCT_SIZE
+	add l
+	ld l, a
+	dec b
+	jr nz, .loop_tracks
+	ret
+
+Func_f81aa_@:
+	; deactivate all tracks
+	ld hl, wAudioTracks + AUDIO_TRACK_FLAGS
+	ld b, NUM_AUDIO_TRACKS
+.loop_tracks
+	res TRACKF_ACTIVE_F, [hl]
+	ld a, AUDIO_TRACK_STRUCT_SIZE
+	add l
+	ld l, a
+	dec b
+	jr nz, .loop_tracks
+
+	xor a
+	call Func_f81c4_@
+	ld a, $ff
+	call Func_f8796_@
+	jp UpdateChannels_@
+
+; if a is 1, then turns off volume
+; else, turns volume to max
+Func_f81c4_@:
+	ld hl, wc52b
+	dec a
+	jr z, .turn_off_volume
+; set volume to max
+	res 0, [hl] ; wc52b
+	ld a, $77
+	ldh [rAUDVOL], a
+	ret
+.turn_off_volume
+	set 0, [hl] ; wc52b
+	ldh [rAUDVOL], a
+	ret
+
+Func_f81d6_@:
+	ld e, a
+	ld d, 0
+	ld hl, wAudioTracks + AUDIO_TRACK_FLAGS
+	ld b, NUM_AUDIO_TRACKS
+.loop_tracks
+	bit TRACKF_ACTIVE_F, [hl]
+	jr z, .next_track
+	ld a, AUDIO_TRACK_UNK0D - AUDIO_TRACK_FLAGS
+	add l
+	ld l, a
+	ld a, [hl] ; AUDIO_TRACK_UNK0D
+	cp e
+	jr nz, .next_track
+	inc d
+.next_track
+	ld a, AUDIO_TRACK_STRUCT_SIZE
+	add l
+	ld l, a
+	dec b
+	jr nz, .loop_tracks
+	ld a, d
+	ret
+
+; finds first inactive audio track, and returns its pointer in hl
+; if none are available, return carry
+GetNextAvailableTrack_@:
+	ld hl, wAudioTracks + AUDIO_TRACK_FLAGS
+	ld b, NUM_AUDIO_TRACKS
+	ld de, AUDIO_TRACK_STRUCT_SIZE
+.loop_tracks
+	bit TRACKF_ACTIVE_F, [hl]
+	jr z, .found
+	add hl, de
+	dec b
+	jr nz, .loop_tracks
+	scf
+	ret
+.found
+	; set it as active and both left/right pan set
+	ld [hl], TRACKF_ACTIVE | TRACKF_PAN_LEFT | TRACKF_PAN_RIGHT
+	ld a, l
+	sub AUDIO_TRACK_FLAGS
+	ld l, a
+	and a
+	ret
+
+InitTrack_@:
+	push hl
+	call GetNextAvailableTrack_@
+	pop de
+	ret c ; no tracks available
+	xor a
+	ld c, l
+	ld [hli], a ; AUDIO_TRACK_UNK00
+	ld [hli], a
+	ld a, e
+	ld [hli], a ; AUDIO_TRACK_COMMANDS_PTR
+	ld [hl], d  ;
+	ld a, AUDIO_TRACK_UNK0E
+	add c
+	ld l, a
+	xor a
+	ld [hli], a ; AUDIO_TRACK_UNK0E
+	ld [hl], a 
+	ld a, AUDIO_TRACK_UNK0B
+	add c
+	ld l, a
+	xor a
+	ld [hli], a ; AUDIO_TRACK_UNK0B
+	ld [hl], $10 ; AUDIO_TRACK_UNK0C
+	ld a, AUDIO_TRACK_UNK0D
+	add c
+	ld l, a
+	ldh a, [hff90]
+	ld [hl], a ; AUDIO_TRACK_UNK0D
+	ret
+
+Func_f8232_@:
+	ld hl, wAudioTracks + AUDIO_TRACK_FLAGS
+	ld b, NUM_AUDIO_TRACKS
+	ld de, AUDIO_TRACK_STRUCT_SIZE
+.loop_tracks
+	ld a, [hl] ; AUDIO_TRACK_FLAGS
+	bit TRACKF_ACTIVE_F, a
+	push hl
+	push de
+	push bc
+	call nz, Func_f824f_@
+	ld hl, hTrackIndex
+	inc [hl]
+	pop bc
+	pop de
+	pop hl
+	add hl, de
+	dec b
+	jr nz, .loop_tracks
+	ret
+
+; input:
+; - a  = AUDIO_TRACK_FLAGS
+; - hl = pointer to wTrack*Flags
+Func_f824f_@:
+	ldh [hTrackFlags], a
+	ld b, a
+	ld a, l
+	sub AUDIO_TRACK_FLAGS
+	ld c, a
+	inc l
+	ld a, [hli] ; AUDIO_TRACK_UNK0B
+	ldh [hff8c], a
+	ld a, [hl] ; AUDIO_TRACK_UNK0C
+	ldh [hff8d], a
+	ld a, c
+	ldh [hTrackPtr + 0], a
+	ld a, h
+	ldh [hTrackPtr + 1], a
+	ld a, [wc4b0]
+	inc a
+	ld [wc4b0], a
+	ld a, AUDIO_TRACK_UNK00
+	add c
+	ld l, a
+	ld a, [hli] ; AUDIO_TRACK_UNK00
+	ld d, [hl]
+	ld e, a
+	ld a, [wc525 + 1]
+	bit 5, b
+	jr z, .asm_f827b
+	ld a, [wc52a]
+.asm_f827b
+	ld b, a
+	ld a, e
+	sub b
+	ld e, a
+	ld a, d
+	sbc 0
+	ld [hld], a ; AUDIO_TRACK_UNK00
+	ld [hl], e
+	jr c, .asm_f8288
+	or e
+	ret nz
+.asm_f8288
+	ld a, AUDIO_TRACK_COMMANDS_PTR
+	add c
+	ld l, a
+	ld a, [hli]
+	ld b, [hl]
+	ld l, c
+	ld c, a
+.next_command
+	ld d, h
+	ld e, l
+.loop
+	ld hl, .return
+	push hl
+	ld a, [bc]
+	inc bc
+	bit 7, a
+	jr z, .note
+	sla a
+	add LOW(.CommandTable)
+	ld l, a
+	ld a, HIGH(.CommandTable)
+	adc 0
+	ld h, a
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	jp hl
+
+.note
+	ld h, d
+	ld l, e
+	ld d, a
+	ldh a, [hTrackFlags]
+	bit TRACKF_UNK1_F, a
+	ld a, $0f
+	jr z, .asm_f82b7
+	ld a, [bc]
+	inc bc
+.asm_f82b7
+	ldh [hff8e], a
+	ld a, d
+	push hl
+	push bc
+	call Func_f876e_@
+	pop bc
+	pop hl
+	ret
+
+.return
+	ld d, $00
+	ld a, [bc]
+	inc bc
+	cp d
+	jr z, .next_command
+	bit 7, a
+	jr z, .asm_f82d2
+	and $7f
+	ld d, a
+	ld a, [bc]
+	inc bc
+.asm_f82d2
+	ld e, a
+	push hl
+	ld a, AUDIO_TRACK_UNK00
+	add l
+	ld l, a
+	ld a, [hl] ; AUDIO_TRACK_UNK00
+	add e
+	ld [hli], a
+	ld a, [hl]
+	adc d
+	ld [hl], a
+	pop de
+	and $80
+	jp nz, .loop
+	ld a, AUDIO_TRACK_COMMANDS_PTR
+	add e
+	ld l, a
+	ld h, d
+	ld a, c
+	ld [hli], a ; AUDIO_TRACK_COMMANDS_PTR
+	ld [hl], b
+	ld a, AUDIO_TRACK_FLAGS
+	add e
+	ld l, a
+	ldh a, [hTrackFlags]
+	ld [hl], a ; AUDIO_TRACK_FLAGS
+	ret
+
+.CommandTable:
+	dw AudioCmd_End_@ ; AUDIOCMD_END
+	dw AudioCmd_Nop1_@ ; AUDIOCMD_NOP1
+	dw Func_f83bf_@ ; AUDIOCMD_UNK82
+	dw Func_f83e7_@ ; AUDIOCMD_UNK83
+	dw Func_f83df_@ ; AUDIOCMD_UNK84
+	dw Func_f83ef_@ ; AUDIOCMD_UNK85
+	dw Func_f83f7_@ ; AUDIOCMD_UNK86
+	dw Func_f8403_@ ; AUDIOCMD_UNK87
+	dw AudioCmd_Pan_@ ; AUDIOCMD_PAN
+	dw Func_f836c_@ ; AUDIOCMD_UNK89
+	dw NULL ; AUDIOCMD_UNUSED_8A
+	dw NULL ; AUDIOCMD_UNUSED_8B
+	dw NULL ; AUDIOCMD_UNUSED_8C
+	dw NULL ; AUDIOCMD_UNUSED_8D
+	dw NULL ; AUDIOCMD_UNUSED_8E
+	dw NULL ; AUDIOCMD_UNUSED_8F
+	dw Func_f836f_@ ; AUDIOCMD_UNK90
+	dw Func_f837b_@ ; AUDIOCMD_UNK91
+	dw Func_f8388_@ ; AUDIOCMD_UNK92
+	dw Func_f8394_@ ; AUDIOCMD_UNK93
+	dw Func_f83a1_@ ; AUDIOCMD_UNK94
+	dw Func_f83aa_@ ; AUDIOCMD_UNK95
+	dw Func_f842f_@ ; AUDIOCMD_UNK96
+	dw Func_f843b_@ ; AUDIOCMD_UNK97
+	dw AudioCmd_Nop2_@ ; AUDIOCMD_NOP2
+	dw Func_f8497_@ ; AUDIOCMD_UNK99
+	dw NULL ; AUDIOCMD_UNUSED_9A
+	dw NULL ; AUDIOCMD_UNUSED_9B
+	dw NULL ; AUDIOCMD_UNUSED_9C
+	dw NULL ; AUDIOCMD_UNUSED_9D
+	dw NULL ; AUDIOCMD_UNUSED_9E
+	dw NULL ; AUDIOCMD_UNUSED_9F
+	dw Func_f84a3_@ ; AUDIOCMD_UNKA0
+	dw Func_f84a7_@ ; AUDIOCMD_UNKA1
+	dw Func_f84ab_@ ; AUDIOCMD_UNKA2
+	dw Func_f84af_@ ; AUDIOCMD_UNKA3
+	dw Func_f84b3_@ ; AUDIOCMD_UNKA4
+	dw Func_f84b7_@ ; AUDIOCMD_UNKA5
+	dw Func_f84bb_@ ; AUDIOCMD_UNKA6
+	dw Func_f84bf_@ ; AUDIOCMD_UNKA7
+	dw Func_f84c3_@ ; AUDIOCMD_UNKA8
+	dw Func_f84c7_@ ; AUDIOCMD_UNKA9
+	dw Func_f84cb_@ ; AUDIOCMD_UNKAA
+	dw Func_f84cf_@ ; AUDIOCMD_UNKAB
+	dw Func_f84d3_@ ; AUDIOCMD_UNKAC
+	dw Func_f84d7_@ ; AUDIOCMD_UNKAD
+	dw Func_f84db_@ ; AUDIOCMD_UNKAE
+	dw Func_f84df_@ ; AUDIOCMD_UNKAF
+	dw AudioCmd_SetLoop1_@ ; AUDIOCMD_REPT1
+	dw AudioCmd_SetLoop2_@ ; AUDIOCMD_REPT2
+	dw NULL ; AUDIOCMD_UNUSED_B2
+	dw NULL ; AUDIOCMD_UNUSED_B3
+	dw AudioCmd_EndLoop1_@ ; AUDIOCMD_END_LOOP1
+	dw AudioCmd_EndLoop2_@ ; AUDIOCMD_END_LOOP2
+
+AudioCmd_Nop1_@:
+; audio_nop1
+	ld h, d
+	ld l, e
+	ret
+
+AudioCmd_End_@:
+; audio_end
+	ld a, AUDIO_TRACK_FLAGS
+	add e
+	ld l, a
+	ld h, d
+	res TRACKF_ACTIVE_F, [hl]
+	pop hl
+	ret
+
+Func_f836c_@:
+; audio_89
+	ld a, [bc]
+	inc bc
+	ret
+
+Func_f836f_@:
+; audio_90
+	ld a, AUDIO_TRACK_UNK06
+	add e
+	ld l, a
+	ld h, d
+	ld a, [bc]
+	inc bc
+	ld [hli], a
+	xor a
+	ld [hl], a
+	ld l, e
+	ret
+
+Func_f837b_@:
+; audio_91
+	ld a, AUDIO_TRACK_UNK06
+	add e
+	ld l, a
+	ld h, d
+	ld a, [bc]
+	inc bc
+	ld [hli], a
+	ld a, [bc]
+	inc bc
+	ld [hl], a
+	ld l, e
+	ret
+
+Func_f8388_@:
+; audio_92
+	ld a, AUDIO_TRACK_UNK00
+	add e
+	ld l, a
+	ld h, d
+	ld a, [bc]
+	inc bc
+	ld [hli], a
+	xor a
+	ld [hl], a
+	ld l, e
+	ret
+
+Func_f8394_@:
+; audio_93
+	ld a, AUDIO_TRACK_UNK00
+	add e
+	ld l, a
+	ld h, d
+	ld a, [bc]
+	inc bc
+	ld [hli], a
+	ld a, [bc]
+	inc bc
+	ld [hl], a
+	ld l, e
+	ret
+
+Func_f83a1_@:
+; audio_94
+	ld h, d
+	ld l, e
+	ld a, [bc]
+	ld e, a
+	inc bc
+	ld d, $00
+	jr Func_f83b2_@
+Func_f83aa_@:
+; audio_95
+	ld h, d
+	ld l, e
+	ld a, [bc]
+	ld e, a
+	inc bc
+	ld a, [bc]
+	ld d, a
+	inc bc
+Func_f83b2_@:
+	push hl
+	call Func_f852e_@
+	ld a, AUDIO_TRACK_UNK08
+	add l
+	ld l, a
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	pop hl
+	ret
+
+Func_f83bf_@:
+; audio_82
+	push de
+	ld a, [bc]
+	inc bc
+	call Func_f8520_@
+	ldh a, [hTrackFlags]
+	and TRACKF_UNK5
+	jr nz, .asm_f83d5
+	ld a, l
+	ld [wc523 + 0], a
+	ld a, h
+	ld [wc523 + 1], a
+	pop hl
+	ret
+.asm_f83d5
+	ld a, l
+	ld [wc527 + 0], a
+	ld a, h
+	ld [wc527 + 1], a
+	pop hl
+	ret
+
+Func_f83df_@:
+; audio_84
+	ld hl, hTrackFlags
+	set TRACKF_UNK1_F, [hl]
+	ld l, e
+	ld h, d
+	ret
+
+Func_f83e7_@:
+; audio_83
+	ld hl, hTrackFlags
+	set TRACKF_UNK5_F, [hl]
+	ld l, e
+	ld h, d
+	ret
+
+Func_f83ef_@:
+; audio_85
+	ld hl, hTrackFlags
+	res TRACKF_UNK1_F, [hl]
+	ld l, e
+	ld h, d
+	ret
+
+Func_f83f7_@:
+; audio_86
+	ld a, AUDIO_TRACK_UNK0B
+	add e
+	ld l, a
+	ld h, d
+	ld a, [bc]
+	inc bc
+	ld [hl], a ; AUDIO_TRACK_UNK0B
+	ldh [hff8c], a
+	ld l, e
+	ret
+
+Func_f8403_@:
+; audio_87
+	ld a, AUDIO_TRACK_UNK0C
+	add e
+	ld l, a
+	ld h, d
+	ld a, [bc]
+	inc bc
+	ld [hl], a ; AUDIO_TRACK_UNK0C
+	ldh [hff8d], a
+	ld l, e
+	ret
+
+AudioCmd_Pan_@:
+; pan
+	ld l, e
+	ld h, d
+	ld a, [bc]
+	inc bc
+	ld e, $00
+	cp PAN_RIGHT
+	jr nc, .pan_right
+	cp NO_PAN
+	jr z, .both_left_and_right
+	; a == PAN_LEFT
+	ld e, TRACKF_PAN_LEFT
+	jr .got_pan
+.both_left_and_right
+	ld e, TRACKF_PAN_LEFT | TRACKF_PAN_RIGHT
+	jr .got_pan
+.pan_right
+	ld e, TRACKF_PAN_RIGHT
+.got_pan
+	ldh a, [hTrackFlags]
+	and ~(TRACKF_PAN_LEFT | TRACKF_PAN_RIGHT)
+	or e
+	ldh [hTrackFlags], a
+	ret
+
+Func_f842f_@:
+; audio_96
+	ld l, e
+	ld h, d
+	ld a, [bc]
+	ld e, a
+	xor a
+	bit 7, e
+	jr z, Func_f8441_@
+	dec a ; -1
+	jr Func_f8441_@
+Func_f843b_@:
+; audio_97
+	ld l, e
+	ld h, d
+	ld a, [bc]
+	inc bc
+	ld e, a
+	ld a, [bc]
+Func_f8441_@:
+	inc bc
+	ld d, a
+	push bc
+	push hl
+	ld a, AUDIO_TRACK_UNK0E
+	add l
+	ld l, a
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	ldh a, [hTrackIndex]
+	ld c, a
+	ld hl, wChannel1Flags
+	bit CHANNELF_ACTIVE_F, [hl]
+	jr z, .channel_2
+	ld a, [wChannel1Track]
+	cp c
+	jr nz, .channel_2
+	set CHANNELF_6_F, [hl]
+	ld hl, wChannel1Unk11
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	ld b, $01 ; unused
+.channel_2
+	ld hl, wChannel2Flags
+	bit CHANNELF_ACTIVE_F, [hl]
+	jr z, .channel_3
+	ld a, [wChannel2Track]
+	cp c
+	jr nz, .channel_3
+	set CHANNELF_6_F, [hl]
+	ld hl, wChannel2Unk11
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	ld b, $02 ; unused
+.channel_3
+	ld hl, wChannel3Flags
+	bit CHANNELF_ACTIVE_F, [hl]
+	jr z, .done
+	ld a, [wChannel3Track]
+	cp c
+	jr nz, .done
+	set CHANNELF_6_F, [hl]
+	ld hl, wChannel3Unk11
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	ld b, $03 ; unused
+.done
+	pop hl
+	pop bc
+	ret
+
+Func_f8497_@:
+; audio_99
+	ld l, e
+	ld h, d
+	ldh a, [hTrackFlags]
+	set TRACKF_UNK4_F, a
+	ldh [hTrackFlags], a
+	ret
+
+AudioCmd_Nop2_@:
+; audio_nop2
+	ld l, e
+	ld h, d
+	ret
+
+Func_f84a3_@:
+; audio_a0
+	ld l, $00
+	jr Func_f84e1_@
+Func_f84a7_@:
+; audio_a1
+	ld l, $02
+	jr Func_f84e1_@
+Func_f84ab_@:
+; audio_a2
+	ld l, $04
+	jr Func_f84e1_@
+Func_f84af_@:
+; audio_a3
+	ld l, $06
+	jr Func_f84e1_@
+Func_f84b3_@:
+; audio_a4
+	ld l, $08
+	jr Func_f84e1_@
+Func_f84b7_@:
+; audio_a5
+	ld l, $0a
+	jr Func_f84e1_@
+Func_f84bb_@:
+; audio_a6
+	ld l, $0c
+	jr Func_f84e1_@
+Func_f84bf_@:
+; audio_a7
+	ld l, $0e
+	jr Func_f84e1_@
+Func_f84c3_@:
+; audio_a8
+	ld l, $10
+	jr Func_f84e1_@
+Func_f84c7_@:
+; audio_a9
+	ld l, $12
+	jr Func_f84e1_@
+Func_f84cb_@:
+; audio_aa
+	ld l, $14
+	jr Func_f84e1_@
+Func_f84cf_@:
+; audio_ab
+	ld l, $16
+	jr Func_f84e1_@
+Func_f84d3_@:
+; audio_ac
+	ld l, $18
+	jr Func_f84e1_@
+Func_f84d7_@:
+; audio_ad
+	ld l, $1a
+	jr Func_f84e1_@
+Func_f84db_@:
+; audio_ae
+	ld l, $1c
+	jr Func_f84e1_@
+Func_f84df_@:
+; audio_af
+	ld l, $1e
+Func_f84e1_@:
+	push de
+	ld a, AUDIO_TRACK_UNK06
+	add e
+	ld e, a
+	ld a, [wc521 + 0]
+	add l
+	ld l, a
+	ld a, [wc521 + 1]
+	adc 0
+	ld h, a
+	ld a, [hli]
+	ld [de], a
+	inc e
+	ld a, [hl]
+	ld [de], a
+	pop hl
+	ret
+
+AudioCmd_SetLoop1_@:
+; audio_loop
+	ld a, AUDIO_TRACK_LOOP1_COUNTER
+AudioCmd_SetLoop_Common_@:
+	add e
+	ld l, a
+	ld h, d
+	ld a, [bc]
+	inc bc
+	ld [hli], a
+	ld a, c
+	ld [hli], a
+	ld [hl], b
+	ld l, e
+	ret
+AudioCmd_SetLoop2_@:
+; audio_loop2
+	ld a, AUDIO_TRACK_LOOP2_COUNTER
+	jr AudioCmd_SetLoop_Common_@
+
+AudioCmd_EndLoop1_@:
+; audio_end_loop
+	ld a, AUDIO_TRACK_LOOP1_COUNTER
+AudioCmd_EndLoop_Common_@:
+	add e
+	ld l, a
+	ld h, d
+	ld a, [hl]
+	and a
+	jr z, .goto_loop
+	dec a
+	ld [hl], a
+	jr z, .no_loop
+.goto_loop
+	inc l
+	ld a, [hli]
+	ld b, [hl]
+	ld c, a
+.no_loop
+	ld l, e
+	ret
+AudioCmd_EndLoop2_@:
+; audio_end_loop2
+	ld a, AUDIO_TRACK_LOOP2_COUNTER
+	jr AudioCmd_EndLoop_Common_@
+
+; multiplies input by 4.58
+Func_f8520_@:
+	ld de, 4.58q6
+	call ATimesDE_@
+	xor a
+	add hl, hl
+	rla
+	add hl, hl
+	rla
+	ld l, h
+	ld h, a
+	; hl = hl >> 6
+	ret
+
+; input:
+; - de = entry in wc51f
+; output:
+; - de = ?
+Func_f852e_@:
+	push hl
+	sla e
+	rl d ; *2
+	ld hl, wc51f
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	push hl
+	add hl, de
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	pop de
+	add hl, de
+	ld e, l
+	ld d, h
+	pop hl
+	ret
+
+NoteFrequencies_@:
+INCLUDE "audio/note_frequencies.asm"
+
+; input:
+; - a  = base note
+; - de = pitch offset (in $100th of a note)
+; output:
+; - de = frequency
+GetNoteFrequency_@:
+	push hl
+	push bc
+	ld h, a
+	ld l, $00
+	add hl, de
+	push hl
+	ld l, h
+	ld h, $00
+	add hl, hl
+	ld de, NoteFrequencies_@
+	add hl, de
+	ld a, [hli]
+	ld c, a
+	ld a, [hli]
+	ld b, a
+	ld a, [hli]
+	sub c
+	ld e, a
+	ld a, [hl]
+	sbc b
+	ld d, a
+	; bc = this entry
+	; de = difference between this and next entry
+	pop hl
+	ld a, l
+	call ATimesDE_@
+	ld a, h
+	; a = l*de / $100
+	add c
+	ld e, a
+	ld a, b
+	adc 0
+	ld d, a
+	pop bc
+	pop hl
+	ret
+
+Func_f8614_@:
+	push af
+	push de
+	lb bc, -1, -1
+	ld d, a
+	ldh a, [hff8c]
+	ld e, a
+	ld a, d
+	ld d, b ; -1
+	bit 2, l
+	jr z, .asm_f8647
+	ld a, [wChannel3Flags]
+	bit CHANNELF_ACTIVE_F, a
+	jp z, .channel_3
+	bit CHANNELF_5_F, a
+	jr nz, .asm_f863c
+.asm_f862f
+	ld a, [wChannel3Unk08]
+	cp e
+	jr z, .asm_f8637
+	jr nc, .asm_f8647
+.asm_f8637
+	ld e, a
+	ld d, CHANNEL_3
+	jr .asm_f8647
+.asm_f863c
+	ld a, [wChannel3Unk09 + 1]
+	cp c
+	jr z, .asm_f8644
+	jr nc, .asm_f862f
+.asm_f8644
+	ld c, a
+	ld b, CHANNEL_3
+.asm_f8647
+	bit 1, l
+	jr z, .asm_f866f
+	ld a, [wChannel2Flags]
+	bit CHANNELF_ACTIVE_F, a
+	jp z, .channel_2
+	bit CHANNELF_5_F, a
+	jr nz, .asm_f8664
+.asm_f8657
+	ld a, [wChannel2Unk08]
+	cp e
+	jr z, .asm_f865f
+	jr nc, .asm_f866f
+.asm_f865f
+	ld e, a
+	ld d, CHANNEL_2
+	jr .asm_f866f
+.asm_f8664
+	ld a, [wChannel2Unk09 + 1]
+	cp c
+	jr z, .asm_f866c
+	jr nc, .asm_f8657
+.asm_f866c
+	ld c, a
+	ld b, CHANNEL_2
+.asm_f866f
+	bit 0, l
+	jr z, .asm_f8697
+	ld a, [wChannel1Flags]
+	bit CHANNELF_ACTIVE_F, a
+	jp z, .channel_1
+	bit CHANNELF_5_F, a
+	jr nz, .asm_f868c
+.asm_f867f
+	ld a, [wChannel1Unk08]
+	cp e
+	jr z, .asm_f8687
+	jr nc, .asm_f8697
+.asm_f8687
+	ld e, a
+	ld d, CHANNEL_1
+	jr .asm_f8697
+.asm_f868c
+	ld a, [wChannel1Unk09 + 1]
+	cp c
+	jr z, .asm_f8694
+	jr nc, .asm_f867f
+.asm_f8694
+	ld c, a
+	ld b, CHANNEL_1
+.asm_f8697
+	bit 3, l
+	jr z, .assign_channel
+	ld a, [wChannel4Flags]
+	bit CHANNELF_ACTIVE_F, a
+	jp z, .channel_4
+	bit CHANNELF_5_F, a
+	jr nz, .asm_f86b4
+.asm_f86a7
+	ld a, [wChannel4Unk08]
+	cp e
+	jr z, .asm_f86af
+	jr nc, .assign_channel
+.asm_f86af
+	ld e, a
+	ld d, CHANNEL_4
+	jr .assign_channel
+.asm_f86b4
+	ld a, [wChannel4Unk09 + 1]
+	cp c
+	jr z, .asm_f86bc
+	jr nc, .asm_f86a7
+.asm_f86bc
+	ld c, a
+	ld b, CHANNEL_4
+
+.assign_channel
+	dec b
+	jr z, .channel_1 ; == CHANNEL_1
+	dec b
+	jr z, .channel_2 ; == CHANNEL_2
+	dec b
+	jr z, .channel_3 ; == CHANNEL_3
+	dec b
+	jr z, .channel_4 ; == CHANNEL_4
+
+	ldh a, [hff8c]
+	cp e
+	jr c, .set_carry
+	dec d
+	jr z, .channel_1 ; == CHANNEL_1
+	dec d
+	jr z, .channel_2 ; == CHANNEL_2
+	dec d
+	jr z, .channel_3 ; == CHANNEL_3
+	dec d
+	jr z, .channel_4 ; == CHANNEL_4
+
+.set_carry
+	pop de
+	pop af
+	scf
+	ret
+
+.channel_1
+	ld bc, wChannel1
+	jr .got_channel
+.channel_2
+	ld bc, wChannel2
+	jr .got_channel
+.channel_3
+	ld bc, wChannel3
+	jr .got_channel
+.channel_4
+	ld bc, wChannel4
+.got_channel
+	pop de
+	pop af
+	and a
+	ret
+
+; input:
+; - a  = note
+; - hl = track ptr
+; - bc = channel ptr
+; - de = ?
+InitChannel_@:
+	push hl
+	push hl
+	ld h, b
+	ld l, c
+	sub $24
+	ld [hli], a ; AUDIO_CHANNEL_NOTE
+	ld a, e
+	ld [hli], a ; AUDIO_CHANNEL_UNK01
+	ld a, d
+	ld [hli], a
+	ld a, [de]
+	bit 1, a
+	ld a, CHANNELF_ACTIVE | CHANNELF_TRIGGER | CHANNELF_2 | CHANNELF_6
+	jr z, .got_flags
+	or CHANNELF_7
+.got_flags
+	ld [hli], a ; AUDIO_CHANNEL_FLAGS
+	ldh a, [hff8e]
+	ld c, a
+	ldh a, [hff8d]
+	call ATimesC_@
+	swap a
+	and $0f
+	ld [hli], a ; AUDIO_CHANNEL_UNK04
+	ldh a, [hTrackIndex]
+	ld [hli], a ; AUDIO_CHANNEL_TRACK
+
+	; initialize pan according to track flags
+	ldh a, [hTrackFlags]
+	ld b, a
+	xor a
+	bit TRACKF_PAN_LEFT_F, b
+	jr z, .check_pan_right
+	or TRACK_PAN_LEFT
+.check_pan_right
+	bit TRACKF_PAN_RIGHT_F, b
+	jr z, .got_pan
+	or TRACK_PAN_RIGHT
+.got_pan
+	ld [hli], a ; AUDIO_CHANNEL_PAN
+
+	ld a, $ff
+	ld [hli], a ; AUDIO_CHANNEL_UNK07
+	ldh a, [hff8c]
+	ld [hli], a ; AUDIO_CHANNEL_UNK08
+	xor a
+	ld [hli], a ; AUDIO_CHANNEL_UNK09
+	ld [hli], a
+	ld [hli], a ; AUDIO_CHANNEL_UNK0B
+	ld [hli], a
+	ld [hli], a ; AUDIO_CHANNEL_UNK0D
+	ld [hli], a
+	ld [hli], a ; AUDIO_CHANNEL_UNK0F
+	ld [hli], a
+	pop bc
+	ld a, AUDIO_TRACK_UNK0E
+	add c
+	ld c, a
+	ld a, [bc] ; AUDIO_TRACK_UNK0E
+	inc c
+	ld [hli], a ; AUDIO_CHANNEL_UNK11
+	ld a, [bc]
+	ld [hli], a
+	pop bc
+	ld a, AUDIO_TRACK_UNK06
+	add c
+	ld c, a
+	ld a, [bc] ; AUDIO_TRACK_UNK06
+	inc c
+	ld [hli], a ; AUDIO_CHANNEL_UNK13
+	ld a, [bc]
+	ld [hli], a
+	inc de
+	ld a, [de]
+	ld [hli], a ; AUDIO_CHANNEL_DUTY
+	inc de
+	ld a, [de]
+	ld [hli], a ; AUDIO_CHANNEL_UNK16
+	dec de
+	dec de
+	ld a, [de]
+	ld b, a
+	xor a
+	bit 0, b
+	jr z, .asm_f8769
+	ld a, $0a
+	add e
+	ld [hli], a ; AUDIO_CHANNEL_UNK17
+	ld a, d
+	adc $00
+	ld [hli], a
+	ld [hl], $01 ; AUDIO_CHANNEL_UNK19
+	ret
+.asm_f8769
+	xor a
+	ld [hli], a ; AUDIO_CHANNEL_UNK17
+	ld [hli], a
+	ld [hl], a ; AUDIO_CHANNEL_UNK19
+	ret
+
+Func_f876e_@:
+	ld c, a
+	ldh a, [hTrackFlags]
+	bit TRACKF_UNK4_F, a
+	jr z, .asm_f877f
+	ld d, $00
+	ld e, c
+	call Func_f852e_@
+	ld c, $40
+	jr .asm_f8788
+.asm_f877f
+	ld e, l
+	ld a, AUDIO_TRACK_UNK08
+	add l
+	ld l, a
+	ld a, [hli] ; AUDIO_TRACK_UNK08
+	ld d, [hl]
+	ld l, e
+	ld e, a
+.asm_f8788
+	ld a, [de]
+	push hl
+	swap a
+	ld l, a
+	ld a, c
+	call Func_f8614_@
+	pop hl
+	call nc, InitChannel_@
+	ret
+
+; input:
+; - a = track index
+Func_f8796_@:
+	push hl
+	push bc
+	ld c, a
+
+	ld hl, wChannel1Flags
+	bit CHANNELF_ACTIVE_F, [hl]
+	jr z, .asm_f87b7
+	; is active
+	bit 7, c ; input negative?
+	jr nz, .asm_f87aa
+	; input is valid track index
+	ld a, [wChannel1Track]
+	cp c ; playing same track as input?
+	jr nz, .asm_f87b7
+.asm_f87aa
+	ld [hl], CHANNELF_ACTIVE | CHANNELF_TRIGGER | CHANNELF_5 ; wChannel1Flags
+	xor a
+	ld hl, wChannel1Unk13
+	ld [hli], a
+	ld [hl], a
+	ld hl, wChannel1Unk09
+	ld [hli], a
+	ld [hl], a
+
+.asm_f87b7
+	ld hl, wChannel2Flags
+	bit CHANNELF_ACTIVE_F, [hl]
+	jr z, .asm_f87d5
+	; is active
+	bit 7, c ; input negative?
+	jr nz, .asm_f87c8
+	; input is valid track index
+	ld a, [wChannel2Track]
+	cp c ; playing same track as input?
+	jr nz, .asm_f87d5
+.asm_f87c8
+	ld [hl], CHANNELF_ACTIVE | CHANNELF_TRIGGER | CHANNELF_5 ; wChannel2Flags
+	xor a
+	ld hl, wChannel2Unk13
+	ld [hli], a
+	ld [hl], a
+	ld hl, wChannel2Unk09
+	ld [hli], a
+	ld [hl], a
+
+.asm_f87d5
+	ld hl, wChannel3Flags
+	bit CHANNELF_ACTIVE_F, [hl]
+	jr z, .asm_f87f3
+	; is active
+	bit 7, c ; input negative?
+	jr nz, .asm_f87e6
+	; input is valid track index
+	ld a, [wChannel3Track]
+	cp c ; playing same track as input?
+	jr nz, .asm_f87f3
+.asm_f87e6
+	ld [hl], CHANNELF_ACTIVE | CHANNELF_TRIGGER | CHANNELF_5 ; wChannel3Flags
+	xor a
+	ld hl, wChannel3Unk13
+	ld [hli], a
+	ld [hl], a
+	ld hl, wChannel3Unk09
+	ld [hli], a
+	ld [hl], a
+
+.asm_f87f3
+	ld hl, wChannel4Flags
+	bit CHANNELF_ACTIVE_F, [hl]
+	jr z, .done
+	; is active
+	bit 7, c ; input negative?
+	jr nz, .asm_f8804
+	; input is valid track index
+	ld a, [wChannel4Track]
+	cp c ; playing same track as input?
+	jr nz, .done
+.asm_f8804
+	ld [hl], CHANNELF_ACTIVE | CHANNELF_TRIGGER | CHANNELF_5 ; wChannel4Flags
+	xor a
+	ld hl, wChannel4Unk13
+	ld [hli], a
+	ld [hl], a
+	ld hl, wChannel4Unk09
+	ld [hli], a
+	ld [hl], a
+.done
+	pop bc
+	pop hl
+	ret
+
+UpdateChannels_@:
+	ld a, [wChannel1Flags]
+	and CHANNELF_ACTIVE
+	jp z, .channel_2
+	ld a, [wChannel1Unk04]
+	ldh [hff8e], a
+	ld a, [wChannel1Unk19]
+	and a
+	jr z, .asm_f886b
+	dec a
+	jr nz, .asm_f8854
+	ld hl, wChannel1Unk17
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld a, [hli]
+	ld e, a
+	and a
+	jr nz, .asm_f8842
+	ld a, [wChannel1Flags]
+	and CHANNELF_7
+	jr z, .asm_f8854
+	ld de, -$19
+	add hl, de
+	ld a, [hli]
+	ld e, a
+.asm_f8842
+	ld a, [hli]
+	ld b, [hl]
+	ld c, a
+	inc hl
+	ld a, l
+	ld d, h
+	ld hl, wChannel1Unk17
+	ld [hli], a
+	ld [hl], d
+	ld hl, wChannel1Unk0d
+	ld a, c
+	ld [hli], a
+	ld [hl], b
+	ld a, e
+.asm_f8854
+	ld [wChannel1Unk19], a
+	ld hl, wChannel1Unk0d
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	ld hl, wChannel1Unk0f
+	ld a, [hl]
+	add e
+	ld [hli], a
+	ld a, [hl]
+	adc d
+	ld [hli], a
+	ld hl, wChannel1Flags
+	set CHANNELF_6_F, [hl]
+.asm_f886b
+	ld hl, wChannel1Unk09
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	ld hl, wChannel1Unk01
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld a, [wChannel1Flags]
+	ld c, a
+	ld a, [wChannel1Unk16]
+	ld b, a
+	inc hl
+	inc hl
+	inc hl
+	bit CHANNELF_2_F, c
+	jr z, .asm_f8899
+	ld a, [hli]
+	add e
+	ld e, a
+	ld a, [hl]
+	adc d
+	ld d, a
+	dec b
+	jp nz, .asm_f88cd
+	res CHANNELF_2_F, c
+	set CHANNELF_3_F, c
+	inc hl
+	ld b, [hl]
+	jp .asm_f88cd
+.asm_f8899
+	inc hl
+	inc hl
+	inc hl
+	bit CHANNELF_3_F, c
+	jr z, .asm_f88bb
+	ld a, e
+	sub [hl]
+	inc hl
+	ld e, a
+	ld a, d
+	sbc [hl]
+	ld d, a
+	jr c, .asm_f88b2
+	dec b
+	jr nz, .asm_f88cd
+	res CHANNELF_3_F, c
+	set CHANNELF_4_F, c
+	jr .asm_f88cd
+.asm_f88b2
+	ld de, 0
+	res CHANNELF_3_F, c
+	set CHANNELF_4_F, c
+	jr .asm_f88cd
+.asm_f88bb
+	bit CHANNELF_4_F, c
+	jr z, .asm_f88c1
+	jr .asm_f88cd
+.asm_f88c1
+	inc hl
+	inc hl
+	ld a, e
+	sub [hl]
+	inc hl
+	ld e, a
+	ld a, d
+	sbc [hl]
+	ld d, a
+	jp c, .switch_off_channel_1
+.asm_f88cd
+	ld a, c
+	ld [wChannel1Flags], a
+	ld a, b
+	ld [wChannel1Unk16], a
+	ld hl, wChannel1Unk09
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	ldh a, [hff8e]
+	ld e, d
+	ld d, $00
+	call ATimesDE_@
+	ld a, l
+	and AUD1ENV_INIT_VOLUME
+	ld hl, wChannel1Unk07
+	cp [hl]
+	jr z, .asm_f88f4
+	ldh [rAUD1ENV], a
+	ld [hl], a ; AUDIO_CHANNEL_UNK07
+	ld hl, wChannel1Flags
+	set CHANNELF_TRIGGER_F, [hl]
+.asm_f88f4
+	ld hl, wChannel1Flags
+	bit CHANNELF_6_F, [hl]
+	res CHANNELF_6_F, [hl]
+	jr z, .asm_f8918
+	ld hl, wChannel1Unk0f
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	inc hl
+	ld a, [hli] ; AUDIO_CHANNEL_UNK11
+	add e
+	ld e, a
+	ld a, [hl]
+	adc d
+	ld d, a
+	ld a, [wChannel1Note]
+	call GetNoteFrequency_@
+	ld hl, wChannel1Frequency
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	ldh [rAUD1LOW], a
+.asm_f8918
+	ld a, [wChannel1Frequency + 1]
+	and AUD1HIGH_PERIOD_HIGH
+	ld hl, wChannel1Flags
+	bit CHANNELF_TRIGGER_F, [hl]
+	jr z, .asm_f8928
+	res CHANNELF_TRIGGER_F, [hl]
+	or AUD1HIGH_RESTART
+.asm_f8928
+	ldh [rAUD1HIGH], a
+
+	ld a, [wChannel1Duty]
+	ldh [rAUD1LEN], a
+
+	ld a, [wChannel1Pan]
+	ld hl, hChannelMixing
+	bit TRACK_PAN_LEFT_F, a
+	jr z, .asm_f893b
+	set B_AUDTERM_1_LEFT, [hl]
+.asm_f893b
+	bit TRACK_PAN_RIGHT_F, a
+	jr z, .asm_f8941
+	set B_AUDTERM_1_RIGHT, [hl]
+.asm_f8941
+	ld hl, wChannel1Unk13
+	ld a, [wc525 + 1]
+	ld c, a
+	ld a, [hl]
+	sub c
+	ld [hli], a
+	ld a, [hl]
+	sbc $00
+	ld [hl], a
+	jr nc, .channel_2
+	ld hl, wChannel1Flags
+	ld a, [hl]
+	and ~(CHANNELF_2 | CHANNELF_3 | CHANNELF_4)
+	or CHANNELF_5
+	ld [hl], a
+	jr .channel_2
+
+.switch_off_channel_1
+	ld hl, wChannel1Flags
+	res CHANNELF_ACTIVE_F, [hl]
+	xor a
+	ldh [rAUD1ENV], a
+	ld a, AUD1HIGH_RESTART
+	ldh [rAUD1HIGH], a
+
+.channel_2
+	ld a, [wChannel2Flags]
+	and CHANNELF_ACTIVE
+	jp z, .channel_3
+	ld a, [wChannel2Unk04]
+	ldh [hff8e], a
+	ld a, [wChannel2Unk19]
+	and a
+	jr z, .asm_f89bf
+	dec a
+	jr nz, .asm_f89a8
+	ld hl, wChannel2Unk17
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld a, [hli]
+	ld e, a
+	and a
+	jr nz, .asm_f8996
+	ld a, [wChannel2Flags]
+	and CHANNELF_7
+	jr z, .asm_f89a8
+	ld de, -$19
+	add hl, de
+	ld a, [hli]
+	ld e, a
+.asm_f8996
+	ld a, [hli]
+	ld b, [hl]
+	ld c, a
+	inc hl
+	ld a, l
+	ld d, h
+	ld hl, wChannel2Unk17
+	ld [hli], a
+	ld [hl], d
+	ld hl, wChannel2Unk0d
+	ld a, c
+	ld [hli], a
+	ld [hl], b
+	ld a, e
+.asm_f89a8
+	ld [wChannel2Unk19], a
+	ld hl, wChannel2Unk0d
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	ld hl, wChannel2Unk0f
+	ld a, [hl]
+	add e
+	ld [hli], a
+	ld a, [hl]
+	adc d
+	ld [hli], a
+	ld hl, wChannel2Flags
+	set CHANNELF_6_F, [hl]
+.asm_f89bf
+	ld hl, wChannel2Unk09
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	ld hl, wChannel2Unk01
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld a, [wChannel2Flags]
+	ld c, a
+	ld a, [wChannel2Unk16]
+	ld b, a
+	inc hl
+	inc hl
+	inc hl
+	bit CHANNELF_2_F, c
+	jr z, .asm_f89ed
+	ld a, [hli]
+	add e
+	ld e, a
+	ld a, [hl]
+	adc d
+	ld d, a
+	dec b
+	jp nz, .asm_f8a21
+	res CHANNELF_2_F, c
+	set CHANNELF_3_F, c
+	inc hl
+	ld b, [hl]
+	jp .asm_f8a21
+.asm_f89ed
+	inc hl
+	inc hl
+	inc hl
+	bit CHANNELF_3_F, c
+	jr z, .asm_f8a0f
+	ld a, e
+	sub [hl]
+	inc hl
+	ld e, a
+	ld a, d
+	sbc [hl]
+	ld d, a
+	jr c, .asm_f8a06
+	dec b
+	jr nz, .asm_f8a21
+	res CHANNELF_3_F, c
+	set CHANNELF_4_F, c
+	jr .asm_f8a21
+.asm_f8a06
+	ld de, $0000
+	res CHANNELF_3_F, c
+	set CHANNELF_4_F, c
+	jr .asm_f8a21
+.asm_f8a0f
+	bit CHANNELF_4_F, c
+	jr z, .asm_f8a15
+	jr .asm_f8a21
+.asm_f8a15
+	inc hl
+	inc hl
+	ld a, e
+	sub [hl]
+	inc hl
+	ld e, a
+	ld a, d
+	sbc [hl]
+	ld d, a
+	jp c, .switch_off_channel_2
+.asm_f8a21
+	ld a, c
+	ld [wChannel2Flags], a
+	ld a, b
+	ld [wChannel2Unk16], a
+	ld hl, wChannel2Unk09
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	ldh a, [hff8e]
+	ld e, d
+	ld d, $00
+	call ATimesDE_@
+	ld a, l
+	and AUD2ENV_INIT_VOLUME
+	ld hl, wChannel2Unk07
+	cp [hl]
+	jr z, .asm_f8a48
+	ldh [rAUD2ENV], a
+	ld [hl], a ; AUDIO_CHANNEL_UNK07
+	ld hl, wChannel2Flags
+	set CHANNELF_TRIGGER_F, [hl]
+.asm_f8a48
+	ld hl, wChannel2Flags
+	bit CHANNELF_6_F, [hl]
+	res CHANNELF_6_F, [hl]
+	jr z, .asm_f8a6c
+	ld hl, wChannel2Unk0f
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	inc hl
+	ld a, [hli] ; AUDIO_CHANNEL_UNK11
+	add e
+	ld e, a
+	ld a, [hl]
+	adc d
+	ld d, a
+	ld a, [wChannel2Note]
+	call GetNoteFrequency_@
+	ld hl, wChannel2Frequency
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	ldh [rAUD2LOW], a
+.asm_f8a6c
+	ld a, [wChannel2Frequency + 1]
+	and AUD2HIGH_PERIOD_HIGH
+	ld hl, wChannel2Flags
+	bit CHANNELF_TRIGGER_F, [hl]
+	jr z, .asm_f8a7c
+	res CHANNELF_TRIGGER_F, [hl]
+	or AUD2HIGH_RESTART
+.asm_f8a7c
+	ldh [rAUD2HIGH], a
+
+	ld a, [wChannel2Duty]
+	ldh [rAUD2LEN], a
+
+	ld a, [wChannel2Pan]
+	ld hl, hChannelMixing
+	bit TRACK_PAN_LEFT_F, a
+	jr z, .asm_f8a8f
+	set B_AUDTERM_2_LEFT, [hl]
+.asm_f8a8f
+	bit TRACK_PAN_RIGHT_F, a
+	jr z, .asm_f8a95
+	set B_AUDTERM_2_RIGHT, [hl]
+.asm_f8a95
+	ld hl, wChannel2Unk13
+	ld a, [wc525 + 1]
+	ld c, a
+	ld a, [hl]
+	sub c
+	ld [hli], a
+	ld a, [hl]
+	sbc $00
+	ld [hl], a
+	jr nc, .channel_3
+	ld hl, wChannel2Flags
+	ld a, [hl]
+	and ~(CHANNELF_2 | CHANNELF_3 | CHANNELF_4)
+	or CHANNELF_5
+	ld [hl], a
+	jr .channel_3
+
+.switch_off_channel_2
+	ld hl, wChannel2Flags
+	res CHANNELF_ACTIVE_F, [hl]
+	xor a
+	ldh [rAUD2ENV], a
+	ld a, AUD2HIGH_RESTART
+	ldh [rAUD2HIGH], a
+
+.channel_3
+	ld a, [wChannel3Flags]
+	and CHANNELF_ACTIVE
+	jp z, .channel_4
+	ld a, [wChannel3Unk04]
+	ldh [hff8e], a
+	ld a, [wChannel3Unk19]
+	and a
+	jr z, .asm_f8b13
+	dec a
+	jr nz, .asm_f8afc
+	ld hl, wChannel3Unk17
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld a, [hli]
+	ld e, a
+	and a
+	jr nz, .asm_f8aea
+	ld a, [wChannel3Flags]
+	and CHANNELF_7
+	jr z, .asm_f8afc
+	ld de, -$19
+	add hl, de
+	ld a, [hli]
+	ld e, a
+.asm_f8aea
+	ld a, [hli]
+	ld b, [hl]
+	ld c, a
+	inc hl
+	ld a, l
+	ld d, h
+	ld hl, wChannel3Unk17
+	ld [hli], a
+	ld [hl], d
+	ld hl, wChannel3Unk0d
+	ld a, c
+	ld [hli], a
+	ld [hl], b
+	ld a, e
+.asm_f8afc
+	ld [wChannel3Unk19], a
+	ld hl, wChannel3Unk0d
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	ld hl, wChannel3Unk0f
+	ld a, [hl]
+	add e
+	ld [hli], a
+	ld a, [hl]
+	adc d
+	ld [hli], a
+	ld hl, wChannel3Flags
+	set CHANNELF_6_F, [hl]
+.asm_f8b13
+	ld hl, wChannel3Unk09
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	ld hl, wChannel3Unk01
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld a, [wChannel3Flags]
+	ld c, a
+	ld a, [wChannel3Unk16]
+	ld b, a
+	inc hl
+	inc hl
+	inc hl
+	bit CHANNELF_2_F, c
+	jr z, .asm_f8b41
+	ld a, [hli]
+	add e
+	ld e, a
+	ld a, [hl]
+	adc d
+	ld d, a
+	dec b
+	jp nz, .asm_f8b75
+	res CHANNELF_2_F, c
+	set CHANNELF_3_F, c
+	inc hl
+	ld b, [hl]
+	jp .asm_f8b75
+.asm_f8b41
+	inc hl
+	inc hl
+	inc hl
+	bit CHANNELF_3_F, c
+	jr z, .asm_f8b63
+	ld a, e
+	sub [hl]
+	inc hl
+	ld e, a
+	ld a, d
+	sbc [hl]
+	ld d, a
+	jr c, .asm_f8b5a
+	dec b
+	jr nz, .asm_f8b75
+	res CHANNELF_3_F, c
+	set CHANNELF_4_F, c
+	jr .asm_f8b75
+.asm_f8b5a
+	ld de, $0000
+	res CHANNELF_3_F, c
+	set CHANNELF_4_F, c
+	jr .asm_f8b75
+.asm_f8b63
+	bit CHANNELF_4_F, c
+	jr z, .asm_f8b69
+	jr .asm_f8b75
+.asm_f8b69
+	inc hl
+	inc hl
+	ld a, e
+	sub [hl]
+	inc hl
+	ld e, a
+	ld a, d
+	sbc [hl]
+	ld d, a
+	jp c, .switch_off_channel_3
+.asm_f8b75
+	ld a, c
+	ld [wChannel3Flags], a
+	ld a, b
+	ld [wChannel3Unk16], a
+	ld hl, wChannel3Unk09
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	ldh a, [hff8e]
+	ld e, d
+	ld d, $00
+	call ATimesDE_@
+	ld a, l
+	bit 6, a
+	jr z, .asm_f8b92
+	xor $80
+.asm_f8b92
+	rrca
+	and AUD3LEVEL_VOLUME
+	ld hl, wChannel3Unk07
+	cp [hl]
+	jr z, .asm_f8ba3
+	ldh [rAUD3LEVEL], a
+	ld [hl], a ; AUDIO_CHANNEL_UNK07
+	ld hl, wChannel3Flags
+	set CHANNELF_TRIGGER_F, [hl]
+.asm_f8ba3
+	ld hl, wChannel3Flags
+	bit CHANNELF_6_F, [hl]
+	res CHANNELF_6_F, [hl]
+	jr z, .asm_f8bc7
+	ld hl, wChannel3Unk0f
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	inc hl
+	ld a, [hli] ; AUDIO_CHANNEL_UNK11
+	add e
+	ld e, a
+	ld a, [hl]
+	adc d
+	ld d, a
+	ld a, [wChannel3Note]
+	call GetNoteFrequency_@
+	ld hl, wChannel3Frequency
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	ldh [rAUD3LOW], a
+.asm_f8bc7
+	ld a, [wChannel3Frequency + 1]
+	and AUD3HIGH_PERIOD_HIGH
+	ld hl, wChannel3Flags
+	bit CHANNELF_TRIGGER_F, [hl]
+	jr z, .asm_f8bd5
+	res CHANNELF_TRIGGER_F, [hl]
+.asm_f8bd5
+	ldh [rAUD3HIGH], a
+	xor a
+	ldh [rAUD3LEN], a
+
+	ld a, [wChannel3Pan]
+	ld hl, hChannelMixing
+	bit TRACK_PAN_LEFT_F, a
+	jr z, .asm_f8be6
+	set B_AUDTERM_3_LEFT, [hl]
+.asm_f8be6
+	bit TRACK_PAN_RIGHT_F, a
+	jr z, .asm_f8bec
+	set B_AUDTERM_3_RIGHT, [hl]
+.asm_f8bec
+	ld hl, wChannel3Unk13
+	ld a, [wc525 + 1]
+	ld c, a
+	ld a, [hl]
+	sub c
+	ld [hli], a
+	ld a, [hl]
+	sbc $00
+	ld [hl], a
+	jr nc, .channel_4
+	ld hl, wChannel3Flags
+	ld a, [hl]
+	and ~(CHANNELF_2 | CHANNELF_3 | CHANNELF_4)
+	or CHANNELF_5
+	ld [hl], a
+	jr .channel_4
+
+.switch_off_channel_3
+	ld hl, wChannel3Flags
+	res CHANNELF_ACTIVE_F, [hl]
+	xor a
+	ldh [rAUD3LEVEL], a
+
+.channel_4
+	ld a, [wChannel4Flags]
+	and CHANNELF_ACTIVE
+	jp z, .done
+	ld a, [wChannel4Unk04]
+	ldh [hff8e], a
+	ld hl, wChannel4Unk09
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	ld hl, wChannel4Unk01
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld a, [wChannel4Flags]
+	ld c, a
+	ld a, [wChannel4Unk16]
+	ld b, a
+	inc hl
+	inc hl
+	inc hl
+	bit CHANNELF_2_F, c
+	jr z, .asm_f8c4a
+	ld a, [hli]
+	add e
+	ld e, a
+	ld a, [hl]
+	adc d
+	ld d, a
+	dec b
+	jp nz, .asm_f8c7e
+	res CHANNELF_2_F, c
+	set CHANNELF_3_F, c
+	inc hl
+	ld b, [hl]
+	jp .asm_f8c7e
+.asm_f8c4a
+	inc hl
+	inc hl
+	inc hl
+	bit CHANNELF_3_F, c
+	jr z, .asm_f8c6c
+	ld a, e
+	sub [hl]
+	inc hl
+	ld e, a
+	ld a, d
+	sbc [hl]
+	ld d, a
+	jr c, .asm_f8c63
+	dec b
+	jr nz, .asm_f8c7e
+	res CHANNELF_3_F, c
+	set CHANNELF_4_F, c
+	jr .asm_f8c7e
+.asm_f8c63
+	ld de, $0000
+	res CHANNELF_3_F, c
+	set CHANNELF_4_F, c
+	jr .asm_f8c7e
+.asm_f8c6c
+	bit CHANNELF_4_F, c
+	jr z, .asm_f8c72
+	jr .asm_f8c7e
+.asm_f8c72
+	inc hl
+	inc hl
+	ld a, e
+	sub [hl]
+	inc hl
+	ld e, a
+	ld a, d
+	sbc [hl]
+	ld d, a
+	jp c, .switch_off_channel_4
+.asm_f8c7e
+	ld a, c
+	ld [wChannel4Flags], a
+	ld a, b
+	ld [wChannel4Unk16], a
+	ld hl, wChannel4Unk09
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	ldh a, [hff8e]
+	ld e, d
+	ld d, $00
+	call ATimesDE_@
+	ld a, l
+	and AUD4ENV_INIT_VOLUME
+	ld hl, wChannel4Unk07
+	cp [hl]
+	jr z, .asm_f8ca5
+	ldh [rAUD4ENV], a
+	ld [hl], a ; AUDIO_CHANNEL_UNK07
+	ld hl, wChannel4Flags
+	set CHANNELF_TRIGGER_F, [hl]
+.asm_f8ca5
+	ld hl, wChannel4Flags
+	bit CHANNELF_TRIGGER_F, [hl]
+	jr z, .asm_f8cb2
+	res CHANNELF_TRIGGER_F, [hl]
+	ld a, AUD4GO_RESTART
+	ldh [rAUD4GO], a
+.asm_f8cb2
+	xor a
+	ldh [rAUD4LEN], a
+
+	ld a, [wChannel4Duty]
+	ldh [rAUD4POLY], a
+
+	ld a, [wChannel4Pan]
+	ld hl, hChannelMixing
+	bit TRACK_PAN_LEFT_F, a
+	jr z, .asm_f8cc6
+	set B_AUDTERM_4_LEFT, [hl]
+.asm_f8cc6
+	bit TRACK_PAN_RIGHT_F, a
+	jr z, .asm_f8ccc
+	set B_AUDTERM_4_RIGHT, [hl]
+.asm_f8ccc
+	ld hl, wChannel4Unk13
+	ld a, [wc525 + 1]
+	ld c, a
+	ld a, [hl]
+	sub c
+	ld [hli], a
+	ld a, [hl]
+	sbc $00
+	ld [hl], a
+	jr nc, .done
+	ld hl, wChannel4Flags
+	ld a, [hl]
+	and ~(CHANNELF_2 | CHANNELF_3 | CHANNELF_4)
+	or CHANNELF_5
+	ld [hl], a
+	jr .done
+
+.switch_off_channel_4
+	ld hl, wChannel4Flags
+	res CHANNELF_ACTIVE_F, [hl]
+	xor a
+	ldh [rAUD4ENV], a
+	ld a, AUD4GO_RESTART
+	ldh [rAUD4GO], a
+
+.done
+	ret

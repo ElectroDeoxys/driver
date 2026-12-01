@@ -283,26 +283,25 @@ MACRO? audio_af
 	audio_wait \#
 ENDM
 
-	const AUDIOCMD_LOOP1 ; $b0
-MACRO? audio_loop
-	db AUDIOCMD_LOOP1
-	IF _NARG == 1
-		db \1 ; num repetitions
-	ELSE
-		db 0 ; loop indefinitely
-	ENDC
-	db $00
+	const AUDIOCMD_REPT1 ; $b0
+MACRO? audio_rept
+	db AUDIOCMD_REPT1
+	db \1 ; num repetitions
+	SHIFT
+	audio_wait \#
 ENDM
 
-	const AUDIOCMD_LOOP2 ; $b1
-MACRO? audio_loop2
-	db AUDIOCMD_LOOP2
-	IF _NARG == 1
-		db \1 ; num repetitions
-	ELSE
-		db 0 ; loop indefinitely
+MACRO? audio_loop
+	audio_rept 0, \#
+ENDM
+
+	const AUDIOCMD_REPT2 ; $b1
+MACRO? audio_rept2
+	db AUDIOCMD_REPT2
+	db \1 ; num repetitions
 	ENDC
-	db $00
+	SHIFT
+	audio_wait \#
 ENDM
 
 	const AUDIOCMD_UNUSED_B2 ; $b2

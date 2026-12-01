@@ -40,6 +40,7 @@ driver: $(rom) compare
 clean: tidy
 	find src/gfx -iname '*.2bpp' -delete
 	find src/data/maps/ \( -iname '*_low.bin' -o -iname '*_high.bin' \) -delete
+	find src/audio/ -iname 'engine*.asm' -delete
 
 tidy:
 	rm -f $(rom) $(rom_obj) $(rom:.gbc=.map) $(rom:.gbc=.sym) src/rgbdscheck.o
@@ -65,7 +66,7 @@ src/rgbdscheck.o: src/rgbdscheck.asm
 # As a side effect, they're evaluated immediately instead of when the rule is invoked.
 # It doesn't look like $(shell) can be deferred so there might not be a better way.
 define DEP
-$1: $2 $$(shell tools/scan_includes -I src/ -s $2) | src/rgbdscheck.o
+$1: $2 $$(shell tools/scan_includes -I src/ $2) | src/rgbdscheck.o
 	$$(RGBASM) $$(RGBASMFLAGS) -o $$@ $$<
 endef
 
@@ -80,6 +81,9 @@ $(foreach obj, $(rom_obj), $(eval $(call DEP,$(obj),$(obj:.o=.asm))))
 
 endif
 
+
+src/audio/engine%.asm: src/audio/engine.asm.template
+	tools/audio -o $@ $* $<
 
 %.asm: ;
 

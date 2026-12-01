@@ -1,6 +1,6 @@
 PtrTable_edd:
 	dw Data_f8cf4 ; "Audio 1"
-	dw $4cf4      ; "Audio 2"
+	dw Data_fccf4 ; "Audio 2"
 
 Data_ee1:
 	table_width 2
@@ -186,7 +186,7 @@ UpdateAudio:
 	and a
 	ret z
 	bankswitch
-	jp Func_f8003
+	jp Func_f8003_1 ; Func_f8003_2
 
 Func_fba:
 	ld a, [wAudioBank]
@@ -200,7 +200,7 @@ Func_fba:
 	ld a, [wAudioBank]
 	bankswitch
 	ld a, c
-	jp Func_f800c
+	jp Func_f800c_1 ; Func_f800c_2
 
 Func_fd3:
 	push bc
@@ -234,7 +234,7 @@ Func_fd3:
 	ld a, b
 	ld [wc541], a
 	dec a
-	jp Func_f800c
+	jp Func_f800c_1 ; Func_f800c_2
 
 Func_1009:
 	xor a
@@ -247,7 +247,7 @@ Func_1010:
 	ret z
 	bankswitch
 	ld a, c
-	jp Func_f800f
+	jp Func_f800f_1 ; Func_f800f_2
 
 Func_101e:
 	ld a, [wAudioBank]
@@ -255,7 +255,7 @@ Func_101e:
 	ret z
 	bankswitch
 	ld a, c
-	jp Func_f8015
+	jp Func_f8015_1 ; Func_f8015_2
 
 ; input:
 ; - c = audio bank to switch to
@@ -265,13 +265,13 @@ SetAudioBank:
 	ld a, c
 	bankswitch
 	push bc
-	call InitAudio
+	call InitAudio_1 ; InitAudio_2
 	pop bc
 	ld a, c
 	sub BANK("Audio 1")
 	ld hl, PtrTable_edd
 	get_pointer
-	jp Func_f8006
+	jp Func_f8006_1 ; Func_f8006_2
 
 Func_1045:
 	call Func_1058
@@ -281,7 +281,7 @@ Func_1045:
 	and a
 	ret z
 	bankswitch
-	jp Func_f8003
+	jp Func_f8003_1 ; Func_f8003_2
 
 Func_1058:
 	ld a, [wAudioBank]
@@ -290,7 +290,7 @@ Func_1058:
 	bankswitch
 	xor a
 	ld [wc541], a
-	jp Func_f8012
+	jp Func_f8012_1 ; Func_f8012_2
 
 Func_1069:
 	ld a, [wAudioBank]
@@ -306,7 +306,7 @@ Func_1069:
 	bankswitch
 	ld a, b
 	dec a
-	jp Func_f800f
+	jp Func_f800f_1 ; Func_f800f_2
 
 Func_1084:
 	xor a

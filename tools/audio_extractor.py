@@ -1,11 +1,4 @@
 import reader
-import argparse
-
-parser = argparse.ArgumentParser(description='Parse audio data.')
-parser.add_argument('offsets', metavar='offsets', type=str, nargs='+',
-                    help='offsets of audio data')
-
-args = parser.parse_args()
 
 notes = [
     "C_0", # 0x00
@@ -164,9 +157,8 @@ def parse_track(offset):
                 offset += 1
 
             if tx in ["audio_loop", "audio_loop2"] and arg == 0:
-                arg = None
-
-            if arg != None and wait != 0:
+                print(f"\t{tx} {wait}")
+            elif arg != None and wait != 0:
                 print(f"\t{tx} ${arg:02x}, {wait}")
             elif arg != None:
                 print(f"\t{tx} ${arg:02x}")
@@ -190,8 +182,10 @@ def parse_track(offset):
     offset += 1
     return offset
 
-offsets = set([int(s, 16) for s in args.offsets])
-offsets = [o for o in offsets]
+OFFSET = 0xfd25a
+offsets = []
+for i in range(0, 0x5c, 2):
+    offsets.append(OFFSET + reader.get_rom_word(OFFSET + i))
 offsets = sorted(offsets)
 
 for data_offs in offsets:

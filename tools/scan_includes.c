@@ -46,7 +46,7 @@ void parse_args(int argc, char *argv[]) {
 	}
 }
 
-char *check_include_paths_for_file(const char *filepath, bool is_incbin) {
+char *check_include_paths_for_file(const char *filepath) {
 	char *scratch_path = NULL;
 	for (char **include_path = options.include_paths; include_path < options.include_paths + options.include_paths_len; include_path++) {
 		size_t len = strlen(*include_path) + strlen(filepath) + 1;
@@ -61,7 +61,7 @@ char *check_include_paths_for_file(const char *filepath, bool is_incbin) {
 		}
 
 		// If the INCBIN doesn't exist and there is exactly 1 include path, assume it will get created there
-		if (is_incbin && options.include_paths_len == 1) {
+		if (options.include_paths_len == 1) {
 			break;
 		}
 
@@ -146,7 +146,7 @@ void scan_file(const char *filename, bool top_level) {
 					FILE *f = fopen(include_filepath, "r");
 					char *scratch_path = NULL;
 					if (!f) {
-						scratch_path = check_include_paths_for_file(include_filepath, is_incbin);
+						scratch_path = check_include_paths_for_file(include_filepath);
 					} else {
 						fclose(f);
 					}
