@@ -1833,10 +1833,17 @@ Func_8bef:
 	ret
 
 Pals_8c5c:
-	rgb 31, 31, 31
-	rgb  0,  0, 31
-	rgb  0,  0, 28
-	rgb  0,  0, 24
+	IF DEF(_DRIVER_EU)
+        rgb 31, 31, 31
+        rgb  0,  0, 16
+        rgb  0,  0, 24
+        rgb  0,  0, 31
+	ELSE
+		rgb 31, 31, 31
+		rgb  0,  0, 31
+		rgb  0,  0, 28
+		rgb  0,  0, 24
+	ENDC
 
 Func_8c64:
 	ld hl, wdc91
@@ -2018,7 +2025,11 @@ Func_8d7d:
 	xor a
 	ld [wd54d], a
 
-	ld a, SCENE_TITLESCREEN
+	IF DEF(_DRIVER_EU)
+		ld a, SCENE_TITLESCREEN_EU
+	ELSE
+		ld a, SCENE_TITLESCREEN
+	ENDC
 	call LoadScene
 
 	ld a, $01
@@ -2446,7 +2457,11 @@ Func_905c:
 .LanguageOAMData:
 	table_width 4
 	db 96, 2, 48, 3 ; ENGLISH
-	db 96, 2, 48, 3 ; FRENCH
+	IF DEF(_DRIVER_EU)
+		db 92, 3, 44, 3 ; FRENCH
+	ELSE
+		db 96, 2, 48, 3 ; FRENCH
+	ENDC
 	db 84, 4, 44, 2 ; GERMAN
 	db 92, 2, 52, 2 ; ITALIAN
 	db 92, 2, 52, 2 ; SPANISH
@@ -3000,7 +3015,11 @@ Func_93b5:
 	ld b, V1TILES_9000
 	call BlackOutVRAMTiles
 
-	ld de, FontCheckboxGfx
+	IF DEF(_DRIVER_EU)
+		ld de, FontGfx
+	ELSE
+		ld de, FontCheckboxGfx
+	ENDC
 	ld c, BANK(FontCheckboxGfx)
 	ld b, V1TILES_9000
 	ld a, $53 ; tiles

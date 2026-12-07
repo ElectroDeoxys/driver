@@ -9,6 +9,7 @@ Scenes:
 	dba NULL  ; tiles VRAM1 (CGB only)
 	dba NULL  ; tile attributes (CGB only)
 
+	; SCENE_INFOGRAMES_EU
 	dmgpal SHADE_WHITE, SHADE_WHITE, SHADE_WHITE, SHADE_WHITE ; BGP (dgm only)
 	dba Pals_d2c17 ; BG palettes (CGB only)
 	dba Gfx_d2c57 ; tiles VRAM0
@@ -16,6 +17,7 @@ Scenes:
 	dba Gfx_cbfd0 ; tiles VRAM1 (CGB only)
 	dba Attrmap_d3543 ; tile attributes (CGB only)
 
+	; SCENE_REFLECTIONS_EU
 	dmgpal SHADE_WHITE, SHADE_WHITE, SHADE_WHITE, SHADE_WHITE ; BGP (dgm only)
 	dba Pals_d3567 ; BG palettes (CGB only)
 	dba Gfx_d35a7 ; tiles VRAM0
@@ -31,6 +33,7 @@ Scenes:
 	dba Gfx_d47f7 ; tiles VRAM1 (CGB only)
 	dba Attrmap_d4820 ; tile attributes (CGB only)
 
+	; SCENE_TITLESCREEN_EU
 	dmgpal SHADE_WHITE, SHADE_WHITE, SHADE_WHITE, SHADE_WHITE ; BGP (dgm only)
 	dba Pals_d4857 ; BG palettes (CGB only)
 	dba Gfx_d4897 ; tiles VRAM0

@@ -33,12 +33,20 @@ ShowCompanies:
 	ld c, 60
 	call .ShowScene
 
-	ld a, SCENE_INFOGRAMES
+	IF DEF(_DRIVER_EU)
+		ld a, SCENE_INFOGRAMES_EU
+	ELSE
+		ld a, SCENE_INFOGRAMES
+	ENDC
 	ld b, 60
 	ld c, 60
 	call .ShowScene
 
-	ld a, SCENE_REFLECTIONS
+	IF DEF(_DRIVER_EU)
+		ld a, SCENE_REFLECTIONS_EU
+	ELSE
+		ld a, SCENE_REFLECTIONS
+	ENDC
 	ld b, 60
 	ld c, 60
 	call .ShowScene

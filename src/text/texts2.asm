@@ -16,7 +16,11 @@ TryAgainTexts::
 	dw TryAgainTextES
 
 TryAgainTextFR:
-	db "REESSAYER?\0"
+	IF DEF(_DRIVER_EU)
+		db "R<BIG_É>ESSAYER?\0"
+	ELSE
+		db "REESSAYER?\0"
+	ENDC
 TryAgainTextDE:
 	db "NOCHMAL VERSUCHEN?\0"
 TryAgainTextIT:
@@ -34,7 +38,11 @@ YesNoTexts::
 	dw YesNoTextES
 
 YesNoTextFR:
-	db "OUI / NO\0"
+	IF DEF(_DRIVER_EU)
+		db "OUI / NON\0"
+	ELSE
+		db "OUI / NO\0"
+	ENDC
 YesNoTextDE:
 	db "JA / NEIN\0"
 YesNoTextIT:
@@ -58,7 +66,11 @@ SweetDrivinLAHereWeComeTextDE:
 SweetDrivinLAHereWeComeTextIT:
 	db "FANTASTICO! L.A., ARRIVIAMO!\0"
 SweetDrivinLAHereWeComeTextES:
-	db "FEL<BIG_Í>Z VIAJE, L.A. AQUI ESTAMOS.\0"
+	IF DEF(_DRIVER_EU)
+		db "FELIZ VIAJE, L.A. AQU<BIG_Í> ESTAMOS.\0"
+	ELSE
+		db "FEL<BIG_Í>Z VIAJE, L.A. AQUI ESTAMOS.\0"
+	ENDC
 SweetDrivinLAHereWeComeTextEN:
 	db " SWEET DRIVIN'. L.A. HERE WE COME!\0"
 
@@ -76,7 +88,11 @@ TheBigAppleWannHaveSomeRealFunTextDE:
 TheBigAppleWannHaveSomeRealFunTextIT:
 	db "LA GRANDE MELA, VUOI DIVERTIRTI DAVVERO?\0"
 TheBigAppleWannHaveSomeRealFunTextES:
-	db "NUEVA YORK S<BIG_Í> QUIERES DIVVERTIRSE.\0"
+	IF DEF(_DRIVER_EU)
+		db "NUEVA YORK ¿QUIERES DIVERTIRTE?\0"
+	ELSE
+		db "NUEVA YORK S<BIG_Í> QUIERES DIVVERTIRSE.\0"
+	ENDC
 TheBigAppleWannHaveSomeRealFunTextEN:
 	db "THE BIG APPLE, WANNAHAVE SOME REAL FUN?\0"
 
@@ -148,7 +164,11 @@ BoatChaseTextDE:
 BoatChaseTextIT:
 	db "\"INSEGUIMENTO IN NAVE\"\0"
 BoatChaseTextES:
-	db "\"PERSECUCI<BIG_Ó>N EN BOTE\"\0"
+	IF DEF(_DRIVER_EU)
+		db "\"PERSECUCI<BIG_Ó>N EN BARCO\"\0"
+	ELSE
+		db "\"PERSECUCI<BIG_Ó>N EN BOTE\"\0"
+	ENDC
 BoatChaseTextEN:
 	db "\"BOAT CHASE\"\0"
 
@@ -184,7 +204,11 @@ SuperflyDriveTextDE:
 SuperflyDriveTextIT:
 	db "\"CONSEGNA SUPERVELOCE\"\0"
 SuperflyDriveTextES:
-	db "\"ENTREGA DE EXPR<BIG_É>S\"\0"
+	IF DEF(_DRIVER_EU)
+		db "\"ENTREGA EXPR<BIG_É>S\"\0"
+	ELSE
+		db "\"ENTREGA DE EXPR<BIG_É>S\"\0"
+	ENDC
 SuperflyDriveTextEN:
 	db "\"SUPERFLY DRIVE\"\0"
 
@@ -202,7 +226,11 @@ BaitForATrapTextDE:
 BaitForATrapTextIT:
 	db "\"FAI DA ESCA\"\0"
 BaitForATrapTextES:
-	db "\"CEBO POR UNA TRAMPA\"\0"
+	IF DEF(_DRIVER_EU)
+		db "\"CEBO PARA UNA TRAMPA\"\0"
+	ELSE
+		db "\"CEBO POR UNA TRAMPA\"\0"
+	ENDC
 BaitForATrapTextEN:
 	db "\"BAIT FOR A TRAP\"\0"
 
@@ -220,7 +248,11 @@ TakeOutDiAngeloTextDE:
 TakeOutDiAngeloTextIT:
 	db "\"FAI FUORI DI ANGELO\"\0"
 TakeOutDiAngeloTextES:
-	db "\"ELIMINE DI ANGELO\"\0"
+	IF DEF(_DRIVER_EU)
+		db "\"ELIMINA DI ANGELO\"\0"
+	ELSE
+		db "\"ELIMINE DI ANGELO\"\0"
+	ENDC
 TakeOutDiAngeloTextEN:
 	db "\"TAKE OUT DI ANGELO\"\0"
 
@@ -305,7 +337,11 @@ TrashGrangersWheelsTextFR:
 TrashGrangersWheelsTextDE:
 	db "\"GRANGERS ReDER\"\0"
 TrashGrangersWheelsTextIT:
-	db "\"LE AUTO DI GRANGER\"\0"
+	IF DEF(_DRIVER_EU)
+		db "\"L'AUTO DI GRANGER\"\0"
+	ELSE
+		db "\"LE AUTO DI GRANGER\"\0"
+	ENDC
 TrashGrangersWheelsTextES:
 	db "\"COCHE DE GRANGER\"\0"
 TrashGrangersWheelsTextEN:
@@ -345,7 +381,11 @@ ChaseOneOfGrangersBoysTextIT:
 ChaseOneOfGrangersBoysTextES:
 	db "\"BRAZO DERECHO DE GRANGER\"\0"
 ChaseOneOfGrangersBoysTextEN:
-	db "\"CHASE ONE OF GRANGER'S BOY\"\0"
+	IF DEF(_DRIVER_EU)
+		db "\"CHASE ONE OF GRANGER'S BOYS\"\0"
+	ELSE
+		db "\"CHASE ONE OF GRANGER'S BOY\"\0"
+	ENDC
 
 CrossTownRecordTexts::
 	dw CrossTownRecordTextEN
@@ -453,7 +493,11 @@ UndercoverTextDE:
 UndercoverTextIT:
 	db "IN MISSIONE\0"
 UndercoverTextES:
-	db "SECRETO\0"
+	IF DEF(_DRIVER_EU)
+		db "POLI SECRETO\0"
+	ELSE
+		db "SECRETO\0"
+	ENDC
 
 DrivingGamesTexts::
 	dw DrivingGamesTextEN
@@ -471,7 +515,11 @@ DrivingGamesTextDE:
 DrivingGamesTextIT:
 	db "MODALIT<BIG_À>DI GIOCO\0"
 DrivingGamesTextES:
-	db "PARTIDAS DE CONDUCCIcN\0"
+	IF DEF(_DRIVER_EU)
+		db "PONTE AL VOLANTE\0"
+	ELSE
+		db "PARTIDAS DE CONDUCCIcN\0"
+	ENDC
 
 CheatsTexts::
 	dw CheatsTextEN
@@ -487,7 +535,11 @@ CheatsTextDE:
 CheatsTextIT:
 	db "CHEAT\0"
 CheatsTextES:
-	db "TRAMPAS\0"
+	IF DEF(_DRIVER_EU)
+		db "HACER TRAMPAS\0"
+	ELSE
+		db "TRAMPAS\0"
+	ENDC
 CheatsTextEN:
 	db "CHEATS\0"
 
@@ -543,7 +595,11 @@ BackTextDE:
 BackTextIT:
 	db "INDIETRO\0"
 BackTextES:
-	db "ATR<BIG_À>S\0"
+	IF DEF(_DRIVER_EU)
+		db "ATR<BIG_Á>S\0"
+	ELSE
+		db "ATR<BIG_À>S\0"
+	ENDC
 
 LeftArrowTexts::
 	dw LeftArrowText
@@ -661,7 +717,11 @@ GetAwayTexts::
 GetAwayTextEN:
 	db "GET AWAY\0"
 GetAwayTextFR:
-	db "DELIT DE FUITE\0"
+	IF DEF(_DRIVER_EU)
+		db "D<BIG_É>LIT DE FUITE\0"
+	ELSE
+		db "DELIT DE FUITE\0"
+	ENDC
 GetAwayTextDE:
 	db "FLUCHT\0"
 GetAwayTextIT:
@@ -679,7 +739,11 @@ GetAwayBestTimesTexts::
 GetAwayBestTimesTextEN:
 	db "get away\0"
 GetAwayBestTimesTextFR:
-	db "delit de fuite\0"
+	IF DEF(_DRIVER_EU)
+		db "délit de fuite\0"
+	ELSE
+		db "delit de fuite\0"
+	ENDC
 GetAwayBestTimesTextDE:
 	db "flucht\0"
 GetAwayBestTimesTextIT:
@@ -779,7 +843,11 @@ ChooseAMissionTexts::
 	dw ChooseAMissionTextES
 
 ChooseAMissionTextFR:
-	db "CHOISIS UNE MISSION\0"
+	IF DEF(_DRIVER_EU)
+		db "CHOISIR UNE MISSION\0"
+	ELSE
+		db "CHOISIS UNE MISSION\0"
+	ENDC
 ChooseAMissionTextDE:
 	db "MISSION WeHLEN\0"
 ChooseAMissionTextIT:
@@ -857,7 +925,11 @@ InvalidCodeTextDE:
 InvalidCodeTextIT:
 	db "CODICE ERRATO\0"
 InvalidCodeTextES:
-	db "CODIGO INV<BIG_Á>LIDO\0"
+	IF DEF(_DRIVER_EU)
+		db "C<BIG_Ó>DIGO INV<BIG_Á>LIDO\0"
+	ELSE
+		db "CODIGO INV<BIG_Á>LIDO\0"
+	ENDC
 InvalidCodeTextEN:
 	db "INVALID CODE\0"
 
@@ -1117,7 +1189,11 @@ CodeTexts::
 CodeTextIT:
 	db "CODICE:           \0"
 CodeTextES:
-	db "CODIGO:           \0"
+	IF DEF(_DRIVER_EU)
+		db "C<BIG_Ó>DIGO:           \0"
+	ELSE
+		db "CODIGO:           \0"
+	ENDC
 CodeTextEN:
 CodeTextFR:
 CodeTextDE:
@@ -1137,7 +1213,11 @@ OpenAllCitiesTextIT:
 OpenAllCitiesTextES:
 	db "TODAS CIUDADES<CTRL_85>\0"
 OpenAllCitiesTextFR:
-	db "OPEN ALL CITIES:<CTRL_85>\0"
+	IF DEF(_DRIVER_EU)
+		db "OUVRIR TOUT:<CTRL_85>\0"
+	ELSE
+		db "OPEN ALL CITIES:<CTRL_85>\0"
+	ENDC
 OpenAllCitiesTextEN:
 	db "OPEN ALL CITIES:<CTRL_85>\0"
 
@@ -1167,7 +1247,11 @@ RaceOverTexts::
 	dw RaceOverTextES
 
 RaceOverTextFR:
-	db "COURSE TERMINEE\0"
+	IF DEF(_DRIVER_EU)
+		db "COURSE TERMIN<BIG_É>E\0"
+	ELSE
+		db "COURSE TERMINEE\0"
+	ENDC
 RaceOverTextDE:
 	db "RENNEN VORBEI\0"
 RaceOverTextIT:
@@ -1203,7 +1287,11 @@ WellDoneTexts::
 	dw WellDoneTextES
 
 WellDoneTextFR:
-	db "BIEN JOUEE!\0"
+	IF DEF(_DRIVER_EU)
+		db "BIEN JOU<BIG_É>!\0"
+	ELSE
+		db "BIEN JOUEE!\0"
+	ENDC
 WellDoneTextDE:
 	db "GUT GEMACHT!\0"
 WellDoneTextIT:
@@ -1223,7 +1311,11 @@ YouWreckedYourCarTexts::
 YouWreckedYourCarTextEN:
 	db "YOU WRECKED YOUR CAR\0"
 YouWreckedYourCarTextFR:
-	db "T'AS D<BIG_É>TRUIT SA CAISSE\0"
+	IF DEF(_DRIVER_EU)
+		db "T'AS D<BIG_É>TRUIT TA CAISSE\0"
+	ELSE
+		db "T'AS D<BIG_É>TRUIT SA CAISSE\0"
+	ENDC
 YouWreckedYourCarTextDE:
 	db "DU HAST DEN WAGEN GESCHROTTET\0"
 YouWreckedYourCarTextIT:
@@ -1245,7 +1337,11 @@ RamHimTextDE:
 RamHimTextIT:
 	db "SPERONALO!\0"
 RamHimTextES:
-	db "COGELE\0"
+	IF DEF(_DRIVER_EU)
+		db "C<BIG_Ó>GELE\0"
+	ELSE
+		db "COGELE\0"
+	ENDC
 RamHimTextEN:
 	db "RAM HIM!\0"
 
@@ -1311,11 +1407,19 @@ MissionCompleteTexts::
 	dw MissionCompleteTextES
 
 MissionCompleteTextFR:
-	db "MISSION TERMINEE\0"
+	IF DEF(_DRIVER_EU)
+		db "MISSION TERMIN<BIG_É>E\0"
+	ELSE
+		db "MISSION TERMINEE\0"
+	ENDC
 MissionCompleteTextDE:
 	db "MISSION BEENDET\0"
 MissionCompleteTextIT:
-	db "MISSIONE COMPLETATA\0"
+	IF DEF(_DRIVER_EU)
+		db "MISSIONE RIUSCITA\0"
+	ELSE
+		db "MISSIONE COMPLETATA\0"
+	ENDC
 MissionCompleteTextES:
 	db "MISI<BIG_Ó>N COMPLETA\0"
 MissionCompleteTextEN:
@@ -1365,13 +1469,25 @@ GoToTheBreakersTexts::
 	dw GoToTheBreakersTextES
 
 GoToTheBreakersTextFR:
-	db "VA A LA CASSE\0"
+	IF DEF(_DRIVER_EU)
+		db "VA <BIG_À> LA CASSE\0"
+	ELSE
+		db "VA A LA CASSE\0"
+	ENDC
 GoToTheBreakersTextDE:
-	db "KOMM ZU DEN BRAKERS\0"
+	IF DEF(_DRIVER_EU)
+		db "FAHR ZUM SCHROTTPLATZ\0"
+	ELSE
+		db "KOMM ZU DEN BRAKERS\0"
+	ENDC
 GoToTheBreakersTextIT:
 	db "VAI DAI TRASGRESSORI\0"
 GoToTheBreakersTextES:
-	db "VETE AL DESQUACE\0"
+	IF DEF(_DRIVER_EU)
+		db "VETE AL DESGUACE\0"
+	ELSE
+		db "VETE AL DESQUACE\0"
+	ENDC
 GoToTheBreakersTextEN:
 	db "GET TO THE BREAKERS\0"
 
@@ -1437,7 +1553,11 @@ GetToTheFourthRestaurantTexts::
 	dw GetToTheFourthRestaurantTextES
 
 GetToTheFourthRestaurantTextEN:
-	db "GET TO THE FOURTH RESTUARANT\0"
+	IF DEF(_DRIVER_EU)
+		db "GET TO THE FOURTH RESTAURANT\0"
+	ELSE
+		db "GET TO THE FOURTH RESTUARANT\0"
+	ENDC
 GetToTheFourthRestaurantTextFR:
 	db "FONCE AU QUATRIaME RESTAURANT\0"
 GetToTheFourthRestaurantTextDE:
@@ -1479,7 +1599,11 @@ TakeThisPuppyHomeTextDE:
 TakeThisPuppyHomeTextIT:
 	db "PORTALO A CASA\0"
 TakeThisPuppyHomeTextES:
-	db "LLEVA ESTA MARAVILLA A LA CASA\0"
+	IF DEF(_DRIVER_EU)
+		db "LLEVA ESTA MARAVILLA A CASA\0"
+	ELSE
+		db "LLEVA ESTA MARAVILLA A LA CASA\0"
+	ENDC
 TakeThisPuppyHomeTextEN:
 	db "TAKE THIS PUPPY HOME\0"
 
@@ -1535,7 +1659,11 @@ TheCarsTooBeatUpTextDE:
 TheCarsTooBeatUpTextIT:
 	db "LA MACCHINA a TROPPO MALRIDOTTA\0"
 TheCarsTooBeatUpTextES:
-	db "¡EL COCHE EST<BIG_À> HECHO POLVO!\0"
+	IF DEF(_DRIVER_EU)
+		db "¡EL COCHE EST<BIG_Á> HECHO POLVO!\0"
+	ELSE
+		db "¡EL COCHE EST<BIG_À> HECHO POLVO!\0"
+	ENDC
 
 PickUpLuckyTexts::
 	dw PickUpLuckyTextEN
@@ -1565,7 +1693,11 @@ LuckysBoughtItTexts::
 LuckysBoughtItTextEN:
 	db "LUCKY'S BOUGHT IT\0"
 LuckysBoughtItTextFR:
-	db "LUCKY A MARCH<BIG_É>\0"
+	IF DEF(_DRIVER_EU)
+		db "LUCKY Y EST PASS<BIG_É>\0"
+	ELSE
+		db "LUCKY A MARCH<BIG_É>\0"
+	ENDC
 LuckysBoughtItTextDE:
 	db "ZU SPeT\0"
 LuckysBoughtItTextIT:
@@ -1605,7 +1737,11 @@ GetAcrossTownAsQuickAsYouCanTextDE:
 GetAcrossTownAsQuickAsYouCanTextIT:
 	db "ATTRAVERSA LA CITT<BIG_À>\0"
 GetAcrossTownAsQuickAsYouCanTextES:
-	db "CRUZA EL PUEBLO\0"
+	IF DEF(_DRIVER_EU)
+		db "CRUZA LA CIUDAD\0"
+	ELSE
+		db "CRUZA EL PUEBLO\0"
+	ENDC
 GetAcrossTownAsQuickAsYouCanTextEN:
 	db "GET ACROSS TOWN AS QUICK AS YOU CAN\0"
 
@@ -1659,7 +1795,11 @@ DontLoseHimTextFR:
 DontLoseHimTextDE:
 	db "LASS DICH NICHT ABSCHiTTELN\0"
 DontLoseHimTextIT:
-	db " SEMINA IL PEDINATORE\0"
+	IF DEF(_DRIVER_EU)
+		db "NON LO PERDERE DI VISTA\0"
+	ELSE
+		db " SEMINA IL PEDINATORE\0"
+	ENDC
 DontLoseHimTextES:
 	db "NO LES PIERDAS DE VISTA\0"
 
@@ -1733,7 +1873,11 @@ GetToGrandCentralStationTextDE:
 GetToGrandCentralStationTextIT:
 	db "VAI ALLA GRAND CENTRAL STATION\0"
 GetToGrandCentralStationTextES:
-	db "VE A GRAND CENTRAL STATION\0"
+	IF DEF(_DRIVER_EU)
+		db "VE A LA GRAN ESTACI<BIG_Ó>N CENTRAL\0"
+	ELSE
+		db "VE A GRAND CENTRAL STATION\0"
+	ENDC
 
 ReturnTheKeyToTheLockUpTexts::
 	dw ReturnTheKeyToTheLockUpTextEN
@@ -1785,7 +1929,11 @@ TrackDownTheCarAndSmashIntoItTextFR:
 TrackDownTheCarAndSmashIntoItTextDE:
 	db "VERFOLGE DEN WAGEN UND SCHROTTE IHN\0"
 TrackDownTheCarAndSmashIntoItTextIT:
-	db "INSEGUI LA MACCHINA E URTALA\0"
+	IF DEF(_DRIVER_EU)
+		db "INSEGUI LA MACCHINA E TAMPONALA\0"
+	ELSE
+		db "INSEGUI LA MACCHINA E URTALA\0"
+	ENDC
 TrackDownTheCarAndSmashIntoItTextES:
 	db "PERSIGUE EL COCHE Y CHOCA CONTRA <BIG_É>L\0"
 
@@ -1887,11 +2035,19 @@ FindAndWreckGrangersCarTexts::
 	dw FindAndWreckGrangersCarTextES
 
 FindAndWreckGrangersCarTextFR:
-	db "TROUVE ET D<BIG_É>TRUIT LA CAISSE DE GRANGER\0"
+	IF DEF(_DRIVER_EU)
+		db "TROUVE ET D<BIG_É>TRUIS LA CAISSE DE GRANGER\0"
+	ELSE
+		db "TROUVE ET D<BIG_É>TRUIT LA CAISSE DE GRANGER\0"
+	ENDC
 FindAndWreckGrangersCarTextDE:
 	db "FINDE UND SCHROTTE GRANGERS WAGEN\0"
 FindAndWreckGrangersCarTextIT:
-	db "TROVA E DISTRUGGI LAMACCHINA DI GRANGER\0"
+	IF DEF(_DRIVER_EU)
+		db "TROVA E DISTRUGGI LA MACCHINA DI GRANGER\0"
+	ELSE
+		db "TROVA E DISTRUGGI LAMACCHINA DI GRANGER\0"
+	ENDC
 FindAndWreckGrangersCarTextES:
 	db "BUSCA EL COCHE DE GRANGER Y DESTR<BIG_Ó>ZALO\0"
 FindAndWreckGrangersCarTextEN:
@@ -1923,9 +2079,17 @@ ItsTheCopsGetOutOfHereTexts::
 	dw ItsTheCopsGetOutOfHereTextES
 
 ItsTheCopsGetOutOfHereTextIT:
-	db "SONO I POLIZIOTTI. FUGGI DA LI!\0"
+	IF DEF(_DRIVER_EU)
+		db "SONO I POLIZIOTTI. FUGGI DA Lb!\0"
+	ELSE
+		db "SONO I POLIZIOTTI. FUGGI DA LI!\0"
+	ENDC
 ItsTheCopsGetOutOfHereTextES:
-	db "VIENE LA POLI. ¡SAL DE ALL<BIG_Í>!\0"
+	IF DEF(_DRIVER_EU)
+		db "VIENE LA POLI. ¡SAL DE AH<BIG_Í>!\0"
+	ELSE
+		db "VIENE LA POLI. ¡SAL DE ALL<BIG_Í>!\0"
+	ENDC
 ItsTheCopsGetOutOfHereTextFR:
 	db "22, V'L<BIG_À> LES FLICS, SORS DE L<BIG_À>!\0"
 ItsTheCopsGetOutOfHereTextDE:
@@ -1947,6 +2111,10 @@ WeNeedThatKeyTextDE:
 WeNeedThatKeyTextIT:
 	db "ABBIAMO BISOGNO DI QUELLA CHIAVE!\0"
 WeNeedThatKeyTextES:
-	db "NECESITAMOS ESE LLAVE.\0"
+	IF DEF(_DRIVER_EU)
+		db "NECESITAMOS ESA LLAVE.\0"
+	ELSE
+		db "NECESITAMOS ESE LLAVE.\0"
+	ENDC
 WeNeedThatKeyTextEN:
 	db "WE NEED THAT KEY!\0"

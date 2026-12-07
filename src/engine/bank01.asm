@@ -1094,7 +1094,11 @@ Func_4644:
 
 Func_4658:
 	ld a, [wJoypadDown]
-	and PAD_B
+	IF DEF(_DRIVER_EU)
+		and PAD_DOWN
+	ELSE
+		and PAD_B
+	ENDC
 	jr nz, .pressing_b
 	ld a, CARDATASTRUCT_3
 	call GetPlayerCarData_Byte
@@ -1130,7 +1134,11 @@ Func_468a:
 	ld a, CARSTRUCT_SPEED + 1
 	add_hl
 	bit 7, [hl]
-	ld a, PAD_B
+	IF DEF(_DRIVER_EU)
+		ld a, PAD_DOWN
+	ELSE
+		ld a, PAD_B
+	ENDC
 	jr z, .forward
 	ld a, PAD_A
 .forward

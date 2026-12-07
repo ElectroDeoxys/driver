@@ -595,6 +595,10 @@ FontCheckboxGfx:: INCBIN "gfx/font_checkbox.2bpp"
 
 Gfx_cfe90:: INCBIN "gfx/gfx_cfe90.2bpp.rnc"
 
+IF DEF(_DRIVER_EU)
+	Attrmap_d3fda:: INCBIN "gfx/bg_d3fda_eu.attrmap.rnc"
+ENDC
+
 
 SECTION "Bank34", ROMX, BANK[$34]
 
@@ -915,7 +919,13 @@ Pals_d3e68::
 	rgb  0,  0,  0
 
 Tilemap_d3ea8:: INCBIN "gfx/bg_d3ea8.tilemap.rnc"
-Attrmap_d3fda:: INCBIN "gfx/bg_d3fda.attrmap.rnc"
+
+IF DEF(_DRIVER_EU)
+	Attrmap_d52f2:: INCBIN "gfx/bg_d52f2.attrmap.rnc"
+ELSE
+	Attrmap_d3fda:: INCBIN "gfx/bg_d3fda.attrmap.rnc"
+ENDC
+
 
 SECTION "Bank35", ROMX, BANK[$35]
 
@@ -1010,8 +1020,14 @@ Pals_d4dcb::
 	rgb  0, 31,  0
 	rgb  0, 31,  0
 
-Gfx_d4e0b:: INCBIN "gfx/gfx_d4e0b.2bpp.rnc"
-Tilemap_d5086:: INCBIN "gfx/bg_d5086.tilemap.rnc"
+IF DEF(_DRIVER_EU)
+	Gfx_d4e0b:: INCBIN "gfx/gfx_d4e0b_eu.2bpp.rnc"
+	Tilemap_d5086:: INCBIN "gfx/bg_d5086_eu.tilemap.rnc"
+ELSE
+	Gfx_d4e0b:: INCBIN "gfx/gfx_d4e0b.2bpp.rnc"
+	Tilemap_d5086:: INCBIN "gfx/bg_d5086.tilemap.rnc"
+ENDC
+
 Gfx_d511e:: INCBIN "gfx/gfx_d511e.2bpp.rnc"
 
 Pals_d5147::
@@ -1058,7 +1074,10 @@ Pals_d5147::
 Gfx_d5187:: INCBIN "gfx/gfx_d5187.2bpp.rnc"
 Tilemap_d5284:: INCBIN "gfx/bg_d5284.tilemap.rnc"
 Gfx_d52c9:: INCBIN "gfx/gfx_d52c9.2bpp.rnc"
-Attrmap_d52f2:: INCBIN "gfx/bg_d52f2.attrmap.rnc"
+
+IF !DEF(_DRIVER_EU)
+	Attrmap_d52f2:: INCBIN "gfx/bg_d52f2.attrmap.rnc"
+ENDC
 
 Pals_d5315::
 	rgb  8,  8,  8
@@ -1206,7 +1225,11 @@ EnglishHUDGfx::
 FrenchHUDGfx::
 	INCBIN "gfx/hud/numbers.2bpp"
 	INCBIN "gfx/hud/fr/hud.2bpp"
-	INCBIN "gfx/hud/fr/pause.2bpp"
+	IF DEF(_DRIVER_EU)
+		INCBIN "gfx/hud/fr/pause_eu.2bpp"
+	ELSE
+		INCBIN "gfx/hud/fr/pause.2bpp"
+	ENDC
 
 GermanHUDGfx::
 	INCBIN "gfx/hud/numbers.2bpp"
@@ -1222,10 +1245,110 @@ Data_d7f9d::
 	db $08, $00, $09, $00, $0a, $00, $0b, $00, $0c, $00, $0d, $00, $0e, $00, $0f, $00
 	db $10, $00, $11, $00, $12, $00, $13, $00, $14, $00, $15, $00, $16, $00, $17, $00
 
+IF DEF(_DRIVER_EU)
+	Pals_d8fa0::
+		rgb  0,  0,  0
+		rgb  7,  7,  7
+		rgb 15, 15, 15
+		rgb 25, 25, 25
+
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+
+	; unused
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+ENDC
+
 Data_d7fcd::
 	db $00, $04, $01, $04, $02, $04, $03, $04, $04, $00, $05, $00, $06, $00, $07, $04
 	db $08, $04, $09, $00, $0a, $00, $0b, $00, $0c, $00, $0d, $00, $0e, $00, $0f, $03
 	db $10, $04, $11, $01, $12, $01, $13, $00, $14, $01, $15, $04, $16, $04, $17, $04
+
+IF DEF(_DRIVER_EU)
+	Pals_d92e0::
+		rgb  0,  0,  0
+		rgb 25, 18,  8
+		rgb 17, 11,  0
+		rgb 10,  6,  0
+
+		rgb  0,  0,  0
+		rgb 25, 25, 25
+		rgb 15, 15, 15
+		rgb  7,  7,  7
+
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+
+		rgb  0,  0,  0
+		rgb 17, 11,  0
+		rgb 10,  6,  0
+		rgb  7,  7,  7
+
+		rgb  0,  0,  0
+		rgb 17, 11,  0
+		rgb 10,  6,  0
+		rgb 15, 15, 15
+
+	; unused
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+
+
+	Data_d9620::
+		db $00, $00, $01, $00, $02, $00, $03, $00, $04, $00, $05, $00, $06, $03, $07, $00
+		db $08, $02, $09, $04, $0a, $00, $0b, $00, $0c, $00, $0d, $00, $0e, $00, $0f, $01
+		db $10, $02, $11, $02, $12, $00, $13, $02, $14, $00, $15, $00, $16, $00, $17, $00
+
+	Data_d9990::
+		db $00, $00, $01, $00, $02, $00, $03, $00, $04, $00, $05, $00, $06, $00, $07, $00
+		db $08, $00, $09, $00, $0a, $00, $0b, $00, $0c, $00, $0d, $00, $0e, $00, $0f, $00
+		db $10, $00, $11, $00, $12, $00, $13, $00, $14, $00, $15, $00, $16, $00, $17, $00
+ENDC
+
 
 SECTION "Bank36", ROMX, BANK[$36]
 
@@ -1241,98 +1364,104 @@ SpanishHUDGfx::
 
 BlackCarPicGfx:: INCBIN "gfx/cars/pics/black_car.2bpp"
 
-Pals_d8fa0::
-	rgb  0,  0,  0
-	rgb  7,  7,  7
-	rgb 15, 15, 15
-	rgb 25, 25, 25
+IF !DEF(_DRIVER_EU)
+	Pals_d8fa0::
+		rgb  0,  0,  0
+		rgb  7,  7,  7
+		rgb 15, 15, 15
+		rgb 25, 25, 25
 
-	rgb  0, 31,  0
-	rgb  0, 31,  0
-	rgb  0, 31,  0
-	rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
 
-	rgb  0, 31,  0
-	rgb  0, 31,  0
-	rgb  0, 31,  0
-	rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
 
-	rgb  0, 31,  0
-	rgb  0, 31,  0
-	rgb  0, 31,  0
-	rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
 
-	rgb  0, 31,  0
-	rgb  0, 31,  0
-	rgb  0, 31,  0
-	rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
 
-; unused
-	rgb  0, 31,  0
-	rgb  0, 31,  0
-	rgb  0, 31,  0
-	rgb  0, 31,  0
+	; unused
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
 
-	rgb  0, 31,  0
-	rgb  0, 31,  0
-	rgb  0, 31,  0
-	rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
 
-	rgb  0, 31,  0
-	rgb  0, 31,  0
-	rgb  0, 31,  0
-	rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+ENDC
 
 BrownCarPicGfx:: INCBIN "gfx/cars/pics/brown_car.2bpp"
 
-Pals_d92e0::
-	rgb  0,  0,  0
-	rgb 25, 18,  8
-	rgb 17, 11,  0
-	rgb 10,  6,  0
+IF !DEF(_DRIVER_EU)
+	Pals_d92e0::
+		rgb  0,  0,  0
+		rgb 25, 18,  8
+		rgb 17, 11,  0
+		rgb 10,  6,  0
 
-	rgb  0,  0,  0
-	rgb 25, 25, 25
-	rgb 15, 15, 15
-	rgb  7,  7,  7
+		rgb  0,  0,  0
+		rgb 25, 25, 25
+		rgb 15, 15, 15
+		rgb  7,  7,  7
 
-	rgb  0, 31,  0
-	rgb  0, 31,  0
-	rgb  0, 31,  0
-	rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
 
-	rgb  0,  0,  0
-	rgb 17, 11,  0
-	rgb 10,  6,  0
-	rgb  7,  7,  7
+		rgb  0,  0,  0
+		rgb 17, 11,  0
+		rgb 10,  6,  0
+		rgb  7,  7,  7
 
-	rgb  0,  0,  0
-	rgb 17, 11,  0
-	rgb 10,  6,  0
-	rgb 15, 15, 15
+		rgb  0,  0,  0
+		rgb 17, 11,  0
+		rgb 10,  6,  0
+		rgb 15, 15, 15
 
-; unused
-	rgb  0, 31,  0
-	rgb  0, 31,  0
-	rgb  0, 31,  0
-	rgb  0, 31,  0
+	; unused
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
 
-	rgb  0, 31,  0
-	rgb  0, 31,  0
-	rgb  0, 31,  0
-	rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
 
-	rgb  0, 31,  0
-	rgb  0, 31,  0
-	rgb  0, 31,  0
-	rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+		rgb  0, 31,  0
+ENDC
 
 RedCarPicGfx:: INCBIN "gfx/cars/pics/red_car.2bpp"
 
-Data_d9620::
-	db $00, $00, $01, $00, $02, $00, $03, $00, $04, $00, $05, $00, $06, $03, $07, $00
-	db $08, $02, $09, $04, $0a, $00, $0b, $00, $0c, $00, $0d, $00, $0e, $00, $0f, $01
-	db $10, $02, $11, $02, $12, $00, $13, $02, $14, $00, $15, $00, $16, $00, $17, $00
+IF !DEF(_DRIVER_EU)
+	Data_d9620::
+		db $00, $00, $01, $00, $02, $00, $03, $00, $04, $00, $05, $00, $06, $03, $07, $00
+		db $08, $02, $09, $04, $0a, $00, $0b, $00, $0c, $00, $0d, $00, $0e, $00, $0f, $01
+		db $10, $02, $11, $02, $12, $00, $13, $02, $14, $00, $15, $00, $16, $00, $17, $00
+ENDC
 
 Pals_d9650::
 	rgb  0,  0,  0
@@ -1378,10 +1507,12 @@ Pals_d9650::
 
 LimousinePicGfx:: INCBIN "gfx/cars/pics/limousine.2bpp"
 
-Data_d9990::
-	db $00, $00, $01, $00, $02, $00, $03, $00, $04, $00, $05, $00, $06, $00, $07, $00
-	db $08, $00, $09, $00, $0a, $00, $0b, $00, $0c, $00, $0d, $00, $0e, $00, $0f, $00
-	db $10, $00, $11, $00, $12, $00, $13, $00, $14, $00, $15, $00, $16, $00, $17, $00
+IF !DEF(_DRIVER_EU)
+	Data_d9990::
+		db $00, $00, $01, $00, $02, $00, $03, $00, $04, $00, $05, $00, $06, $00, $07, $00
+		db $08, $00, $09, $00, $0a, $00, $0b, $00, $0c, $00, $0d, $00, $0e, $00, $0f, $00
+		db $10, $00, $11, $00, $12, $00, $13, $00, $14, $00, $15, $00, $16, $00, $17, $00
+ENDC
 
 Pals_d99c0::
 	rgb  0,  0,  0
@@ -1657,6 +1788,10 @@ Pals_db220::
 Gfx_db260:: INCBIN "gfx/gfx_db260.2bpp"
 Gfx_dba60:: INCBIN "gfx/gfx_dba60.2bpp"
 
+IF DEF(_DRIVER_EU)
+	BG_dc000:: INCBIN "gfx/bg_dc000.tilemap"
+ENDC
+
 Pals_dbec0::
 	rgb 31, 31, 31
 	rgb 21, 21, 21
@@ -1701,7 +1836,10 @@ Pals_dbec0::
 Gfx_dbf00:: INCBIN "gfx/gfx_dbf00.2bpp"
 
 SECTION "Bank37", ROMX, BANK[$37]
-BG_dc000:: INCBIN "gfx/bg_dc000.tilemap"
+
+IF !DEF(_DRIVER_EU)
+	BG_dc000:: INCBIN "gfx/bg_dc000.tilemap"
+ENDC
 BG_dc168:: INCBIN "gfx/bg_dc168.attrmap"
 
 Gfx_dc2d0:: INCBIN "gfx/gfx_dc2d0.2bpp"

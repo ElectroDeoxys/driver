@@ -9,10 +9,10 @@ DEF GOTO_MAIN_MENU EQU $2
 ; constants for LoadScene
 	const_def
 	const SCENE_GB_DISCLAIMER        ; $0
-	const_skip
-	const_skip
+	const SCENE_INFOGRAMES_EU        ; $1
+	const SCENE_REFLECTIONS_EU       ; $2
 	const SCENE_CRAWFISH_INTERACTIVE ; $3
-	const_skip
+	const SCENE_TITLESCREEN_EU       ; $4
 	const SCENE_LEGAL_INFO           ; $5
 	const SCENE_LICENSED_BY_NINTENDO ; $6
 	const SCENE_INFOGRAMES           ; $7

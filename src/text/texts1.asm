@@ -8,11 +8,19 @@ TheBankJobBriefingTexts::
 TheBankJobBriefingTextEN:
 	db "\"the bank job\"\n \nLISTEN UP.\n \nWE WANT TO USE YOU ON A BANK JOB. SHOULD BE NICE AND SIMPLE.\n \nget to the bank and pick up our men<.>\n \nDO YOU WANT IN?\0"
 TheBankJobBriefingTextFR:
-	db "\"fonce à la banque\"\n \nBON ÈCOUTE.\n \nON VEUT TE METTRE SUR UN CASSE. CA DEVRAIT ÊTRE FACILE. \n \nfonce à la banque et va chercher nos hommes<.>\n \nT'ES DES NÔTRES?\0"
+	IF DEF(_DRIVER_EU)
+		db "\"fonce à la banque\"\n \nBON ÉCOUTE.\n \nON VEUT TE METTRE SUR UN CASSE. CA DEVRAIT ÊTRE FACILE. \n \nfonce à la banque et va chercher nos hommes<.>\n \nT'ES DES NÔTRES?\0"
+	ELSE
+		db "\"fonce à la banque\"\n \nBON ÈCOUTE.\n \nON VEUT TE METTRE SUR UN CASSE. CA DEVRAIT ÊTRE FACILE. \n \nfonce à la banque et va chercher nos hommes<.>\n \nT'ES DES NÔTRES?\0"
+	ENDC
 TheBankJobBriefingTextDE:
 	db "\"begib dich zur bank\"\n \nHÖR ZU.\n \nWIR BRAUCHEN DICH FÜR EINEN BANKÜBERFALL. SOLLTE RECHT SIMPEL WERDEN.\n \nfahr zur bank und hol unsere jungs da ab<.>\n \nBIST DU DABEI?\0"
 TheBankJobBriefingTextIT:
-	db "\"vai alla banca\"\n \nASCOLTA.\n \nTI VOGLIAMO USARE PER UN COLPO IN BANCA. DOVREBBE ESSERE UNA PASSEGGIATA.\n \ntorna alla banca e recupera il nostro uomo<.>\n \nCI VUOI STARE?\0"
+	IF DEF(_DRIVER_EU)
+		db "\"vai alla banca\"\n \nASCOLTA.\n \nTI VOGLIAMO USARE PER UN COLPO IN BANCA. DOVREBBE ESSERE UNA PASSEGGIATA.\n \ntorna alla banca e recupera il nostro uomo<.>\n \nCI STAI?\0"
+	ELSE
+		db "\"vai alla banca\"\n \nASCOLTA.\n \nTI VOGLIAMO USARE PER UN COLPO IN BANCA. DOVREBBE ESSERE UNA PASSEGGIATA.\n \ntorna alla banca e recupera il nostro uomo<.>\n \nCI VUOI STARE?\0"
+	ENDC
 TheBankJobBriefingTextES:
 	db "\"vete al banco\"\n \nESCÚCHAME BIEN.\n \nTENEMOS UN TRABAJITO PARA TI EN UN BANCO. ES PAN COMIDO.\n \nsólo tienes que ir al banco y recoger a nuestros hombres<.>\n \n¿QUÉ ME DICES?\0"
 
@@ -26,7 +34,11 @@ HideTheEvidenceBriefingTexts::
 HideTheEvidenceBriefingTextEN:
 	db "\"hide the evidence\"\n \nYOU DID GOOD.\n \nWE'VE GOT A REALLY HOT CAR THAT NEEDS TO BE OUT OF HERE BY THIS AFTERNOON.\n \ntake it to the breakers<.>\n \nARE YOU THE MAN FOR THE JOB?\0"
 HideTheEvidenceBriefingTextFR:
-	db "\"cache les  preuves\"\n \nT'AS ASSURÉ.\n \nON A UNE SUPER CAISEE ET IL FAUT LUI FAIRE PRENDRE L'AIR CET APRÈS-MIDI.\n \namène<->la à l<'>entrepôt<.>\n \nTU PENSES ÊTRE À LA HAUTER?\0"
+	IF DEF(_DRIVER_EU)
+		db "\"cache les  preuves\"\n \nT'AS ASSURÉ.\n \nON A UNE SUPER CAISSE ET IL FAUT LUI FAIRE PRENDRE L'AIR CET APRÈS-MIDI.\n \namène<->la à l<'>entrepôt<.>\n \nTU PENSES ÊTRE À LA HAUTEUR?\0"
+	ELSE
+		db "\"cache les  preuves\"\n \nT'AS ASSURÉ.\n \nON A UNE SUPER CAISEE ET IL FAUT LUI FAIRE PRENDRE L'AIR CET APRÈS-MIDI.\n \namène<->la à l<'>entrepôt<.>\n \nTU PENSES ÊTRE À LA HAUTER?\0"
+	ENDC
 HideTheEvidenceBriefingTextDE:
 	db "\"versteck beweise\"\n \nDAS WAR GUT.\n \nWIR HABEN HIER 'NE ECHT HEIßE KARRE. DIE MUß BIS HEUTE NACHMITTAG WEG SEIN.\n \nbring sie zur garage<.>\n \nBIST DU DER RICHTIGE FÜR DEN JOB?\0"
 HideTheEvidenceBriefingTextIT:
@@ -44,13 +56,21 @@ BoatChaseBriefingTexts::
 BoatChaseBriefingTextEN:
 	db "\"boat chase\"\n \nSOME PUNK'S DOUBLE CROSSED US ON A DEAL. HE TOOK OUR MONEY BUT DIDN'T HAND OVER THE KEY.\n \nchase his boat and find out where he<'>s going<.>\0"
 BoatChaseBriefingTextFR:
-	db "\"poursuite en bateau\"\n \nUNE SALETÉ DE PUNK NOUS A DOUBLÉ SUR CE COUP. IL A PRIS NOTRE FRIC, MAIS IL A PAS RENDU LA CLEF.\n \ncolle<->lui au train et trouve où il va<.>\0"
+	IF DEF(_DRIVER_EU)
+		db "\"poursuite en bateau\"\n \nUNE SALETÉ DE PUNK NOUS A DOUBLÉS SUR CE COUP. IL A PRIS NOTRE FRIC, MAIS IL A PAS RENDU LA CLEF.\n \ncolle<->lui au train et trouve où il va<.>\0"
+	ELSE
+		db "\"poursuite en bateau\"\n \nUNE SALETÉ DE PUNK NOUS A DOUBLÉ SUR CE COUP. IL A PRIS NOTRE FRIC, MAIS IL A PAS RENDU LA CLEF.\n \ncolle<->lui au train et trouve où il va<.>\0"
+	ENDC
 BoatChaseBriefingTextDE:
 	db "\"bootverfolgung\"\n \nMIST, WIR WURDEN BEI DEM DEAL REINGELEGT. ER HAT UNSER GELD ABER WIR NICHT DEN SCHLÜSSEL.\n \nverfolge das boot und finde heraus<,> wohin er will<!>\0"
 BoatChaseBriefingTextIT:
 	db "\"inseguimento in nave\"\n \nUN PUNK CI HA FREGATO SU UN AFFARE, HA PRESO I NOSTRI SOLDI, MA NON CI HA CONSEGNATO LA CHIAVE.\n \ninsegui la sua bagnarola e scopri dove si sta dirigendo<.>\0"
 BoatChaseBriefingTextES:
-	db "\"persecución en bote\"\n \nALGÚN INÚTIL NOS HA TENDIDO UNA TRAMPA, HA COGIDO EL DINERO PERO NO NOS HA ENTREGADO LA LLAVE.\n \nsiguele y averigua a dónde se dirige en su bote<.>\0"
+	IF DEF(_DRIVER_EU)
+		db "\"persecución en barco\"\n \nALGÚN INÚTIL NOS HA TENDIDO UNA TRAMPA, HA COGIDO EL DINERO PERO NO NOS HA ENTREGADO LA LLAVE.\n \nsíguele y averigua adónde se dirige en su bote<.>\0"
+	ELSE
+		db "\"persecución en bote\"\n \nALGÚN INÚTIL NOS HA TENDIDO UNA TRAMPA, HA COGIDO EL DINERO PERO NO NOS HA ENTREGADO LA LLAVE.\n \nsiguele y averigua a dónde se dirige en su bote<.>\0"
+	ENDC
 
 RamRaidRaceBriefingTexts::
 	dw RamRaidRaceBriefingTextEN
@@ -60,15 +80,27 @@ RamRaidRaceBriefingTexts::
 	dw RamRaidRaceBriefingTextES
 
 RamRaidRaceBriefingTextEN:
-	db "\"ram raid race\"\n \nYOU DID WELL.\n \nWE HAVE A PROBLEM WITH A CERTAIN BUSINESS MAN. HE'S MISSED A FEW TOO MANY PAYMENTS SO WE'RE GOING TO PAY A VISIT TO EACH OF HIS RESTAURANTS.\n \ndrive through the front of all <5> of his retaurants<.>\0"
+	IF DEF(_DRIVER_EU)
+		db "\"ram raid race\"\n \nYOU DID WELL.\n \nWE HAVE A PROBLEM WITH A CERTAIN BUSINESS MAN. HE'S MISSED A FEW TOO MANY PAYMENTS SO WE'RE GOING TO PAY A VISIT TO EACH OF HIS RESTAURANTS.\n \ndrive through the front of all <5> of his restaurants<.>\0"
+	ELSE
+		db "\"ram raid race\"\n \nYOU DID WELL.\n \nWE HAVE A PROBLEM WITH A CERTAIN BUSINESS MAN. HE'S MISSED A FEW TOO MANY PAYMENTS SO WE'RE GOING TO PAY A VISIT TO EACH OF HIS RESTAURANTS.\n \ndrive through the front of all <5> of his retaurants<.>\0"
+	ENDC
 RamRaidRaceBriefingTextFR:
-	db "\"descente\"\n \nT'AS ASSUR<BIG_É>.\n \nON A DES ENNUIS AVEC UN RESTAURATEUR. IL NOUS DOIT PLEIN DE FRIC ALORS IL FAUT QUE TU T'EN CHARGES:\n \nun coup de pare<->chocs dans les vitrines de ces <5> restaurants<,> ça risque de lui rafraîchir les idées<.>\0"
+	IF DEF(_DRIVER_EU)
+		db "\"descente\"\n \nT'AS ASSUR<BIG_É>.\n \nON A DES ENNUIS AVEC UN RESTAURATEUR. IL NOUS DOIT PLEIN DE FRIC ALORS IL FAUT QUE TU T'EN CHARGES:\n \nun coup de pare<->chocs dans les vitrines de ses <5> restaurants<,> ça risque de lui rafraîchir les idées<.>\0"
+	ELSE
+		db "\"descente\"\n \nT'AS ASSUR<BIG_É>.\n \nON A DES ENNUIS AVEC UN RESTAURATEUR. IL NOUS DOIT PLEIN DE FRIC ALORS IL FAUT QUE TU T'EN CHARGES:\n \nun coup de pare<->chocs dans les vitrines de ces <5> restaurants<,> ça risque de lui rafraîchir les idées<.>\0"
+	ENDC
 RamRaidRaceBriefingTextDE:
 	db "\"das gro<ß>e rammen\"\n \nDAS WAR GUT.\n \nEIN PROBLEM MIT 'NEM GESCHÄFTSPARTNER. ER IST MIT EIN PAAR ZAHLUNGEN NICHT NACHGEKOMMEN, DAHER MÜSSEN WIR MAL BEI SEINEN RESTAURANTS VERBEISCHAUEN.\n \nbretter durch die fassade aller <5> retaurants<.>\0"
 RamRaidRaceBriefingTextIT:
 	db "\"autoscontro\"\n \nHAI FATTO UN BUON LAVORO.\n \nABBIAMO UN PROBLEMA CON UN CERTO UOMO D'AFFARI. HA SALTATO UN PO' TROPPI PAGAMENTI, QUINDI ANDIAMO A FARE UNA VISITINA A OGNUNO DEI SUOI RISTORANTI.\n \nguida fino all<'>entrata di tutti e cinque i ristoranti<.>\0"
 RamRaidRaceBriefingTextES:
-	db "\"carrera de destrucción\"\n \nLO HAS HECHO MUY BIEN.\n \nESTA VEZ SE TRATA DE UN PROBLEMA CON CIERTO EMPRESARIO. YA LLEVA SIN PAGARNOS UNA TEMPORADA, ASI QUE VAMOS A HACER UNA VISITA A TODOS SUS RESTAURANTES.\n \nchoca contra la fachada de sus cinco restaurantes<.>\0"
+	IF DEF(_DRIVER_EU)
+		db "\"carrera de destrucción\"\n \nLO HAS HECHO MUY BIEN.\n \nESTA VEZ SE TRATA DE UN PROBLEMA CON CIERTO EMPRESARIO. YA LLEVA SIN PAGARNOS UNA TEMPORADA, ASÍ QUE VAMOS A HACER UNA VISITA A TODOS SUS RESTAURANTES.\n \nchoca contra la fachada de sus cinco restaurantes<.>\0"
+	ELSE
+		db "\"carrera de destrucción\"\n \nLO HAS HECHO MUY BIEN.\n \nESTA VEZ SE TRATA DE UN PROBLEMA CON CIERTO EMPRESARIO. YA LLEVA SIN PAGARNOS UNA TEMPORADA, ASI QUE VAMOS A HACER UNA VISITA A TODOS SUS RESTAURANTES.\n \nchoca contra la fachada de sus cinco restaurantes<.>\0"
+	ENDC
 
 SuperflyDriveBriefingTexts::
 	dw SuperflyDriveBriefingTextEN
@@ -80,13 +112,25 @@ SuperflyDriveBriefingTexts::
 SuperflyDriveBriefingTextEN:
 	db "\"superfly drive\"\n \nWE'VE GOT ANOTHER CAR TO DELIVER. IT'S SUPERFLY.\n \ntake it to the lock up<.> but if there<'>s one scratch on the car then the deal<'>s off<.>\0"
 SuperflyDriveBriefingTextFR:
-	db "\"livraison turbo\"\n \nON A UNE AUTRE LIVRAISON DE BAGNOLE SUR LE FEU. CELLE-LÁ, C'EST UN BIJOU.\n \nconduis<->la á l<'>entrepôt<.> si tu fais une éraflure<,> y a plus de contrat<.>\0"
+	IF DEF(_DRIVER_EU)
+		db "\"livraison turbo\"\n \nON A UNE AUTRE LIVRAISON DE BAGNOLE SUR LE FEU. CELLE-LÀ, C'EST UN BIJOU.\n \nconduis<->la à l<'>entrepôt<.> si tu fais une éraflure<,> y a plus de contrat<.>\0"
+	ELSE
+		db "\"livraison turbo\"\n \nON A UNE AUTRE LIVRAISON DE BAGNOLE SUR LE FEU. CELLE-LÁ, C'EST UN BIJOU.\n \nconduis<->la á l<'>entrepôt<.> si tu fais une éraflure<,> y a plus de contrat<.>\0"
+	ENDC
 SuperflyDriveBriefingTextDE:
 	db "\"superfly <->lieferung\"\n \nWIR MÜSSEN HIER NOCH EIN AUTO ABLIEFERN.\n \nbring den superfly zur garage<.> aber wenn du auch nur eine schramme reinmachst<,> bist du raus aus der nummer<.>\0"
 SuperflyDriveBriefingTextIT:
-	db "\"consegna superveloce\"\n \nABBIAMO UN'ALTRA MACCHINA DA CONSEGNARE. È UNA VERA BOMBA.\n \nportala al nascondiglio<,> ma se c<'>è un solo graffio<,> l<'>affare salta<.>\0"
+	IF DEF(_DRIVER_EU)
+		db "\"consegna superveloce\"\n \nABBIAMO UN'ALTRA MACCHINA DA CONSEGNARE. È UNA VERA BOMBA.\n \nportala al nascondiglio<,> ma se ha un solo graffio<,> l<'>affare salta<.>\0"
+	ELSE
+		db "\"consegna superveloce\"\n \nABBIAMO UN'ALTRA MACCHINA DA CONSEGNARE. È UNA VERA BOMBA.\n \nportala al nascondiglio<,> ma se c<'>è un solo graffio<,> l<'>affare salta<.>\0"
+	ENDC
 SuperflyDriveBriefingTextES:
-	db "\"entraga de exprés\"\n \nTENEMOS QUE ENTREGAR OTRO COCHE. ESTA VEZ ENTREGA HA DE SER RAPIDISIMA.\n \nllévalo al depósito<.> si le haces un solo rasguño<,> no hay trato<.>\0"
+	IF DEF(_DRIVER_EU)
+		db "\"entrega exprés\"\n \nTENEMOS QUE ENTREGAR OTRO COCHE. ESTA VEZ LA ENTREGA HA DE SER RAPIDÍSIMA.\n \nllévalo al depósito<.> si le haces un solo rasguño<,> no hay trato<.>\0"
+	ELSE
+		db "\"entraga de exprés\"\n \nTENEMOS QUE ENTREGAR OTRO COCHE. ESTA VEZ ENTREGA HA DE SER RAPIDISIMA.\n \nllévalo al depósito<.> si le haces un solo rasguño<,> no hay trato<.>\0"
+	ENDC
 
 BaitForATrapBriefingTexts::
 	dw BaitForATrapBriefingTextEN
@@ -98,13 +142,21 @@ BaitForATrapBriefingTexts::
 BaitForATrapBriefingTextEN:
 	db "\"bait for a trap\"\n \nWE'RE SETTING UP A TRAP FOR AN EX-EMPLOYEE AND YOU'RE THE BAIT.\n \nmake your way to bal harbour and attract the attention of the black interceptor<.> then lead him to us<.>\0"
 BaitForATrapBriefingTextFR:
-	db "\"le piège\"\n \nJE T'EXPLIQUE, ON MONTE UN PIÈGE CONTRE UN TRAÎTRE ET TU SERAS L'APPÂT.\n \nva au port de bal et arrange<->toi pour attirer l<'>attention de l<'>intercepteur black<.> raméne<->le<->nous<.>\0"
+	IF DEF(_DRIVER_EU)
+		db "\"le piège\"\n \nJE T'EXPLIQUE, ON MONTE UN PIÈGE CONTRE UN TRAÎTRE ET TU SERAS L'APPÂT.\n \nva au port de bal et arrange<->toi pour attirer l<'>attention de l<'>intercepteur black<.> ramène<->le nous<.>\0"
+	ELSE
+		db "\"le piège\"\n \nJE T'EXPLIQUE, ON MONTE UN PIÈGE CONTRE UN TRAÎTRE ET TU SERAS L'APPÂT.\n \nva au port de bal et arrange<->toi pour attirer l<'>attention de l<'>intercepteur black<.> raméne<->le<->nous<.>\0"
+	ENDC
 BaitForATrapBriefingTextDE:
 	db "\"spiel den köder\"\n \nWIR STELLEN EINEM EX-ANGESTELLTEN EINE FALLE - UND DU BIST DER KÖDER.\n \nbegib dich nach bal harbor und lenk das interesse des schwarzen interceptor auf dich<.> führe ihn dann zu uns<.>\0"
 BaitForATrapBriefingTextIT:
 	db "\"fai da esca\"\n \nSTIAMO PREPARANDO UNA TRAPPOLA PER UN EX IMPIEGATO E TU FARAI DA ESCA.\n \nraggiungi bal harbour e attira l<'>attenzione dell<'>interceptor nero<.> poi<,> conducilo da noi<.>\0"
 BaitForATrapBriefingTextES:
-	db "\"cebo por una trampa\"\n \nVAMOS A TENDERLE UNA TRAMPA A UNO DE NUESTROS ANTIGUOS EMPLEADOS, Y TÚ SERÁS EL CEBO.\n \ndirigete a bal harbor y atrae la atención del coche interceptor negro<.> leugo<,> haz que te siga hasta aqui<.>\0"
+	IF DEF(_DRIVER_EU)
+		db "\"cebo para una trampa\"\n \nVAMOS A TENDERLE UNA TRAMPA A UNO DE NUESTROS ANTIGUOS EMPLEADOS, Y TÚ SERÁS EL CEBO.\n \ndirígete a bal harbor y atrae la atención del coche interceptor negro<.> luego<,> haz que te siga hasta aquí<.>\0"
+	ELSE
+		db "\"cebo por una trampa\"\n \nVAMOS A TENDERLE UNA TRAMPA A UNO DE NUESTROS ANTIGUOS EMPLEADOS, Y TÚ SERÁS EL CEBO.\n \ndirigete a bal harbor y atrae la atención del coche interceptor negro<.> leugo<,> haz que te siga hasta aqui<.>\0"
+	ENDC
 
 TakeOutDiAngeloBriefingTexts::
 	dw TakeOutDiAngeloBriefingTextEN
@@ -114,15 +166,31 @@ TakeOutDiAngeloBriefingTexts::
 	dw TakeOutDiAngeloBriefingTextES
 
 TakeOutDiAngeloBriefingTextEN:
-	db "\"take out di angelo\"\n \nDI'ANGELO'S BEEN CAUSING US A LOT OF PROBLEMS. WE NEED TO TEACH HIM A LESSON.\n \nwreck his car real good<.>\0"
+	IF DEF(_DRIVER_EU)
+		db "\"take out di angelo\"\n \nDI ANGELO'S BEEN CAUSING US A LOT OF PROBLEMS. WE NEED TO TEACH HIM A LESSON.\n \nwreck his car real good<.>\0"
+	ELSE
+		db "\"take out di angelo\"\n \nDI'ANGELO'S BEEN CAUSING US A LOT OF PROBLEMS. WE NEED TO TEACH HIM A LESSON.\n \nwreck his car real good<.>\0"
+	ENDC
 TakeOutDiAngeloBriefingTextFR:
-	db "\"dégage di angelo\"\n \nDI'ANGELO A ENCORE MERDÉ. IL VA FALLOIR QU'ON LUI APPRENNE À VIVRE.\n \ndétruis sa caisse<.>\0"
+	IF DEF(_DRIVER_EU)
+		db "\"dégage di angelo\"\n \nDI ANGELO A ENCORE MERDÉ. IL VA FALLOIR QU'ON LUI APPRENNE À VIVRE.\n \ndétruis sa caisse<.>\0"
+	ELSE
+		db "\"dégage di angelo\"\n \nDI'ANGELO A ENCORE MERDÉ. IL VA FALLOIR QU'ON LUI APPRENNE À VIVRE.\n \ndétruis sa caisse<.>\0"
+	ENDC
 TakeOutDiAngeloBriefingTextDE:
-	db "\"erledige di angelo\"\n \nDI'ANGELO MACHT UNS EIN PAAR PROBLEME. WIR MÜSSEN IHM EINE LEKTION ERTEILEN.\n \nschrotte seinen wagen mal ein bi<ß>chen<.>\0"
+	IF DEF(_DRIVER_EU)
+		db "\"erledige di angelo\"\n \nDI ANGELO MACHT UNS EIN PAAR PROBLEME. WIR MÜSSEN IHM EINE LEKTION ERTEILEN.\n \nschrotte seinen wagen mal ein bi<ß>chen<.>\0"
+	ELSE
+		db "\"erledige di angelo\"\n \nDI'ANGELO MACHT UNS EIN PAAR PROBLEME. WIR MÜSSEN IHM EINE LEKTION ERTEILEN.\n \nschrotte seinen wagen mal ein bi<ß>chen<.>\0"
+	ENDC
 TakeOutDiAngeloBriefingTextIT:
 	db "\"fai fuori di angelo\"\n \nDI ANGELO CI HA CAUSATO UN SACCO DI GUAI. DOBBIAMO DARGLI UNA LEZIONE.\n \ndistruggigli la macchina<.>\0"
 TakeOutDiAngeloBriefingTextES:
-	db "\"elimine di angelo\"\n \nDI'ANGELO HA ESTADO CAUSANDO MUCHOS PROBLEMAS. TENEMOS QUE DARLE UNA LECCIÓN.\n \nconvierte su coche en chatarra<.>\0"
+	IF DEF(_DRIVER_EU)
+		db "\"elimina di angelo\"\n \nDI ANGELO HA ESTADO CAUSANDO MUCHOS PROBLEMAS. TENEMOS QUE DARLE UNA LECCIÓN.\n \nconvierte su coche en chatarra<.>\0"
+	ELSE
+		db "\"elimine di angelo\"\n \nDI'ANGELO HA ESTADO CAUSANDO MUCHOS PROBLEMAS. TENEMOS QUE DARLE UNA LECCIÓN.\n \nconvierte su coche en chatarra<.>\0"
+	ENDC
 
 StealACopCarBriefingTexts::
 	dw StealACopCarBriefingTextEN
@@ -138,9 +206,17 @@ StealACopCarBriefingTextFR:
 StealACopCarBriefingTextDE:
 	db "\"klau polizeiwagen\"\n \nWIR MÜSSEN EINE BULLENSCHLEUDER ABLIEFERN.\n \ndie karre mu<ß> heil bleiben<,> liefer sie also in gutem zustand ab<.>\0"
 StealACopCarBriefingTextIT:
-	db "\"ruba un<'>autopattuglia\"\n \nDOBBIAMO COSEGNARE UNA MACCHINA DELLA POLIZIA.\n \ne se viene danneggiata<,> è un guaio<.> fa<'> attenzione<.>\0"
+	IF DEF(_DRIVER_EU)
+		db "\"ruba un<'>autopattuglia\"\n \nDOBBIAMO COSEGNARE UNA MACCHINA DELLA POLIZIA.\n \nse viene danneggiata<,> è un guaio<.> fa<'> attenzione<.>\0"
+	ELSE
+		db "\"ruba un<'>autopattuglia\"\n \nDOBBIAMO COSEGNARE UNA MACCHINA DELLA POLIZIA.\n \ne se viene danneggiata<,> è un guaio<.> fa<'> attenzione<.>\0"
+	ENDC
 StealACopCarBriefingTextES:
-	db "\"roba un coche de poli\"\n \nQUEREMOS QUE ENTREGUES UN COCHE DE POLICIA.\n \nno nos haría ninguna gracia que le pasara algo al coche<,> así que ten cuidado<.>\0"
+	IF DEF(_DRIVER_EU)
+		db "\"roba un coche de poli\"\n \nQUEREMOS QUE ENTREGUES UN COCHE DE POLICÍA.\n \nno nos haría ninguna gracia que le pasara algo al coche<,> así que ten cuidado<.>\0"
+	ELSE
+		db "\"roba un coche de poli\"\n \nQUEREMOS QUE ENTREGUES UN COCHE DE POLICIA.\n \nno nos haría ninguna gracia que le pasara algo al coche<,> así que ten cuidado<.>\0"
+	ENDC
 
 GetLuckyToTheDocsBriefingTexts::
 	dw GetLuckyToTheDocsBriefingTextEN
@@ -170,11 +246,19 @@ BeverlyHillsGetAwayBriefingTexts::
 BeverlyHillsGetAwayBriefingTextEN:
 	db "\"beverly hills get away\"\n \nWE'VE GOT A GET AWAY JOB FOR YOU.\n \ngo to our hotel in beverly hills to collect our guys and take them to the lock up<.>\0"
 BeverlyHillsGetAwayBriefingTextFR:
-	db "\"beverly hills\"\n \nON A UNE MISSION POUR TOI.\n \nIL VA FALLOIR AIDER DES HOMMES À NOUS QUI SONT BLOQUÉS À L'HÔTEL.\n \nvas les chercher à notre hôtel de beverly hills et amène<->les à l<'>entrepôt<.>\0"
+	IF DEF(_DRIVER_EU)
+		db "\"beverly hills\"\n \nON A UNE MISSION POUR TOI.\n \nIL VA FALLOIR AIDER DES HOMMES À NOUS QUI SONT BLOQUÉS À L'HÔTEL.\n \nva les chercher à notre hôtel de beverly hills et amène<->les à l<'>entrepôt<.>\0"
+	ELSE
+		db "\"beverly hills\"\n \nON A UNE MISSION POUR TOI.\n \nIL VA FALLOIR AIDER DES HOMMES À NOUS QUI SONT BLOQUÉS À L'HÔTEL.\n \nvas les chercher à notre hôtel de beverly hills et amène<->les à l<'>entrepôt<.>\0"
+	ENDC
 BeverlyHillsGetAwayBriefingTextDE:
 	db "\"beverly hills\"\n \nWIR HABEN HIER 'NEN JOB FÜR DICH.\n \nbegib dich zu unserem hotel in beverly hills<,> hol unsere jungs da ab und bring sie zur werkstatt<.>\0"
 BeverlyHillsGetAwayBriefingTextIT:
-	db "\"beverly hills\"\n \nTI ASPETTA UNA FUGA.\n \nvai al nostro hotel a beverly hills per prelevare i nostri uomini e portali al nascondiglio<.>\0"
+	IF DEF(_DRIVER_EU)
+		db "\"beverly hills\"\n \nABBIAMO UNA MISSIONE PER TE.\n \nvai al nostro hotel a beverly hills per prelevare i nostri uomini e portali al nascondiglio<.>\0"
+	ELSE
+		db "\"beverly hills\"\n \nTI ASPETTA UNA FUGA.\n \nvai al nostro hotel a beverly hills per prelevare i nostri uomini e portali al nascondiglio<.>\0"
+	ENDC
 BeverlyHillsGetAwayBriefingTextES:
 	db "\"beverly hills\"\n \nTENEMOS UN TRABAJITO PARA TI RELACIONADO CON UNA FUGA.\n \nve a nuestro hotel en beverly hills<,> recoge a nuestros hombres<,> y llévalos al depósito<.>\0"
 
@@ -194,7 +278,11 @@ GrandCentralStationBriefingTextDE:
 GrandCentralStationBriefingTextIT:
 	db "\"grand central\"\n \nDOBBIAMO FARE UNO SCAMBIO.\n \nvai all<'>appuntamento<,> vai alla grand central station<,> fai lo scambio e ritorna al punto d<'>incontro<.>\0"
 GrandCentralStationBriefingTextES:
-	db "\"gran central\"\n \nTENEMOS QUE HACER UN INTERCAMBIO.\n \nve al punto de recogida<,> ve a grand central station<,> haz el cambio y regresa al punto do recogida<.>\0"
+	IF DEF(_DRIVER_EU)
+		db "\"gran central\"\n \nTENEMOS QUE HACER UN INTERCAMBIO.\n \nrecoge la llave<.> ve a la gran estación central<,> haz el intercambio y regresa al punto de recogida<.>\0"
+	ELSE
+		db "\"gran central\"\n \nTENEMOS QUE HACER UN INTERCAMBIO.\n \nve al punto de recogida<,> ve a grand central station<,> haz el cambio y regresa al punto do recogida<.>\0"
+	ENDC
 
 TrashGrangersWheelsBriefingTexts::
 	dw TrashGrangersWheelsBriefingTextEN
@@ -210,7 +298,11 @@ TrashGrangersWheelsBriefingTextFR:
 TrashGrangersWheelsBriefingTextDE:
 	db "\"grangers räder\"\n \nSIEHT SO AUS, ALS WÜRDE EINER UNSERER MÄNNER JETZT SEIN EIGENES SÜPPCHEN KOCHEN.\n \nER UND SEINE JUNGS WILDERN JETZT IN UNSEREM REVIER. GRANGER WURDE MITTEN IN DER STADT GESICHTET.\n \nschrotte seinen wagen und bestell ihm gru<ß>e von uns<.>\0"
 TrashGrangersWheelsBriefingTextIT:
-	db "\"le auto di granger\"\n \nSEMBRA CHE UNO DEI NOSTRI UOMINI CI ABBIA TRADITO.\n \nSI CHIAMA GRANGER. LUI E I SUOI UOMIMI STANNO FACENDO AFFARI NELLA NOSTRA ZONA. L'ABBIAMO INTERCETTATO A MID-TOWN.\n \ndistruggigli la macchina e portagli il nostro messaggio<.>\0"
+	IF DEF(_DRIVER_EU)
+		db "\"l<'>auto di granger\"\n \nSEMBRA CHE UNO DEI NOSTRI UOMINI CI ABBIA TRADITO.\n \nSI CHIAMA GRANGER. LUI E I SUOI UOMIMI STANNO FACENDO AFFARI NELLA NOSTRA ZONA. L'ABBIAMO INTERCETTATO A MID-TOWN.\n \ndistruggigli la macchina e portagli il nostro messaggio<.>\0"
+	ELSE
+		db "\"le auto di granger\"\n \nSEMBRA CHE UNO DEI NOSTRI UOMINI CI ABBIA TRADITO.\n \nSI CHIAMA GRANGER. LUI E I SUOI UOMIMI STANNO FACENDO AFFARI NELLA NOSTRA ZONA. L'ABBIAMO INTERCETTATO A MID-TOWN.\n \ndistruggigli la macchina e portagli il nostro messaggio<.>\0"
+	ENDC
 TrashGrangersWheelsBriefingTextES:
 	db "\"coche de granger\"\n \nPARECE QUE UNO DE NUESTROS HOMBRES HA DECIDIDO IR POR SU CUENTA.\n \nEL TIPO SE LLAMA GRANGER. ÉL Y SUS HOMBRES ESTÁN HACIENDO NEGOCIOS EN NUESTRO TERRITORIO. HAN VISTO A GRANGER CERCA DEL CENTRO.\n \ncárgate su coche y llévale un mensaje de nuestra parte<.>\0"
 
@@ -228,7 +320,11 @@ StopGrangersGangBriefingTextFR:
 StopGrangersGangBriefingTextDE:
 	db "\"grangers gang\n \nDIE GRÜßE DÜRFTEN BEI GRANGER ANGEKOMMEN SEIN.\n \nkümmer dich jetzt um seine gang und feg sie von der stra<ß>e<.> da sind noch <5> von denen<.>\0"
 StopGrangersGangBriefingTextIT:
-	db "\"la banda di granger\"\n \nIL MESSAGGIO A GRANGER È GIUNTO A DESTINAZIONE.\n \nora devi vedertela con la sua banda<,> buttandoli fuori strada<.> ce ne sono <5> da far fuori<.>\0"
+	IF DEF(_DRIVER_EU)
+		db "\"la banda di granger\"\n \nIL MESSAGGIO PER GRANGER È GIUNTO A DESTINAZIONE.\n \nora devi vedertela con la sua banda<,> buttandoli fuori strada<.> ce ne sono <5> da far fuori<.>\0"
+	ELSE
+		db "\"la banda di granger\"\n \nIL MESSAGGIO A GRANGER È GIUNTO A DESTINAZIONE.\n \nora devi vedertela con la sua banda<,> buttandoli fuori strada<.> ce ne sono <5> da far fuori<.>\0"
+	ENDC
 StopGrangersGangBriefingTextES:
 	db "\"banda de granger\"\n \nESO HA SIDO UN AVISO PARA GRANGER.\n \nahora ocúpate de su banda y sácalos de la carretera<.> son nada menos que <5><.>\0"
 
@@ -240,7 +336,11 @@ ChaseOneOfGrangersBoysBriefingTexts::
 	dw ChaseOneOfGrangersBoysBriefingTextES
 
 ChaseOneOfGrangersBoysBriefingTextEN:
-	db "\"chase one of granger<'>s boys\"\n \nONE OF GRANGER'S BOYS IS STILL MAKING DROP OFFS IN OUR NEIGHBORHOOD.  DEAL WITH HIM AND FINISH GRANGER'S GANG FOR GOOD.\n \nchase him down<.>\0"
+	IF DEF(_DRIVER_EU)
+		db "\"chase one of granger<'>s boys\"\n \nONE OF GRANGER'S BOYS IS STILL MAKING DROP OFFS IN OUR NEIGHBOURHOOD. DEAL WITH HIM AND FINISH GRANGER'S GANG FOR GOOD.\n \nchase him down<.>\0"
+	ELSE
+		db "\"chase one of granger<'>s boys\"\n \nONE OF GRANGER'S BOYS IS STILL MAKING DROP OFFS IN OUR NEIGHBORHOOD.  DEAL WITH HIM AND FINISH GRANGER'S GANG FOR GOOD.\n \nchase him down<.>\0"
+	ENDC
 ChaseOneOfGrangersBoysBriefingTextFR:
 	db "\"les gars de granger\"\n \nUN DES POTES DE GRANGER CONTINUE À FAIRE DES SIENNES DANS NOTRE SECTEUR.\n \noccupe<->toi de lui<.> poursuis granger et achève<->le<.>\0"
 ChaseOneOfGrangersBoysBriefingTextDE:
@@ -248,7 +348,11 @@ ChaseOneOfGrangersBoysBriefingTextDE:
 ChaseOneOfGrangersBoysBriefingTextIT:
 	db "\"l<'>uomo di granger\"\n \nUNO DEGLI UOMINI DI GRANGER STA ANCORA TRAFFICANDO NELLA NOSTRA ZONA.\n \naffrontalo e insegui granger per finirlo definitivamente<.>\0"
 ChaseOneOfGrangersBoysBriefingTextES:
-	db "\"brazo derecho de granger\"\n \nUNO DE LOS CHICOS DE GRANGER SIGUE HACIENDO ENTREGAS EN NUESTROS TERRITORIO.\n \nocúpate de él y acaba con granger de una vez por todas<.> <¡>persiguele<!>\0"
+	IF DEF(_DRIVER_EU)
+		db "\"brazo derecho de granger\"\n \nUNO DE LOS CHICOS DE GRANGER SIGUE HACIENDO ENTREGAS EN NUESTRO TERRITORIO.\n \nocúpate de él y acaba con granger de una vez por todas<.> <¡>persíguele<!>\0"
+	ELSE
+		db "\"brazo derecho de granger\"\n \nUNO DE LOS CHICOS DE GRANGER SIGUE HACIENDO ENTREGAS EN NUESTROS TERRITORIO.\n \nocúpate de él y acaba con granger de una vez por todas<.> <¡>persiguele<!>\0"
+	ENDC
 
 CrossTownRecordBriefingTexts::
 	dw CrossTownRecordBriefingTextEN
@@ -260,13 +364,25 @@ CrossTownRecordBriefingTexts::
 CrossTownRecordBriefingTextEN:
 	db "\"cross town record\"\n \nTHIS ONES'S A LITTLE SPECIAL.\n \nI NEED TO GIVE EVERYONE AS MUCH CONFIDENCE IN YOU AS I HAVE.\n \nget to the other side of town and beat slater<'>s record<.>\0"
 CrossTownRecordBriefingTextFR:
-	db "\"la traversée\"\n \nCELUI-LÀ EST UN PEU SPÉCIAL.\n \nIL FAUT QUE TU GAGNES LA CONFIANCE DE CHACUN COMME TU AS GAGNÉ LA MIENNE.\n \ntraverse la ville et bas le record de slater<.>\0"
+	IF DEF(_DRIVER_EU)
+		db "\"la traversée\"\n \nCELUI-LÀ EST UN PEU SPÉCIAL.\n \nIL FAUT QUE TU GAGNES LA CONFIANCE DE CHACUN COMME TU AS GAGNÉ LA MIENNE.\n \ntraverse la ville et bats le record de slater<.>\0"
+	ELSE
+		db "\"la traversée\"\n \nCELUI-LÀ EST UN PEU SPÉCIAL.\n \nIL FAUT QUE TU GAGNES LA CONFIANCE DE CHACUN COMME TU AS GAGNÉ LA MIENNE.\n \ntraverse la ville et bas le record de slater<.>\0"
+	ENDC
 CrossTownRecordBriefingTextDE:
-	db "\"stadtrekord\"\n \nJETZT KOMMT EIN SONDERAUFTRAG.\n \nDIE ANDEREN MÜSSEN GENAUSOVIEL VERTRAUEN ZU DIR KRIEGEN WIE ICH.\n \nfahr ans andere ende der stadt und unterbiet slaters rekord<.>\0"
+	IF DEF(_DRIVER_EU)
+		db "\"stadtrekord\"\n \nJETZT KOMMT EIN SONDERAUFTRAG.\n \nDIE ANDEREN MÜSSEN GENAUSOVIEL VERTRAUEN ZU DIR KRIEGEN WIE ICH.\n \nfahr ans andere ende der stadt und unterbiete slaters rekord<.>\0"
+	ELSE
+		db "\"stadtrekord\"\n \nJETZT KOMMT EIN SONDERAUFTRAG.\n \nDIE ANDEREN MÜSSEN GENAUSOVIEL VERTRAUEN ZU DIR KRIEGEN WIE ICH.\n \nfahr ans andere ende der stadt und unterbiet slaters rekord<.>\0"
+	ENDC
 CrossTownRecordBriefingTextIT:
 	db "\"record di cross town\"\n \nQUESTA È DAVVERO SPECIALE.\n \nDEVO DARE TANTA FIDUCIA AGLI ALTRI QUANTA NE HO IN TE.\n \nvai dall<'>altra parte della città e batti il record di slater<.>\0"
 CrossTownRecordBriefingTextES:
-	db "\"récord de la ciudad\"\n \nESTE TRABAJITO ES ESPECIAL.\n \nTENGO QUE CONVENCER A TODAS DE QUE CONFIEN EN TI TANTO COMO YO.\n \nve al otro lado de la ciudad y supera el récord de slater<.>\0"
+	IF DEF(_DRIVER_EU)
+		db "\"récord de la ciudad\"\n \nESTE TRABAJITO ES ESPECIAL.\n \nTENGO QUE CONVENCER A TODOS DE QUE CONFÍEN EN TI TANTO COMO YO.\n \nve al otro lado de la ciudad y supera el récord de slater<.>\0"
+	ELSE
+		db "\"récord de la ciudad\"\n \nESTE TRABAJITO ES ESPECIAL.\n \nTENGO QUE CONVENCER A TODAS DE QUE CONFIEN EN TI TANTO COMO YO.\n \nve al otro lado de la ciudad y supera el récord de slater<.>\0"
+	ENDC
 
 Credits1Text::
 	db "\"DRIVER\"\0"
@@ -340,9 +456,21 @@ Credits2Text::
 	db "<CTRL_8F>BEN WALKER\0"
 	db "<CTRL_8F>TIM MAWSON\0"
 	db "<CTRL_8F> \0"
-	db "LOCALIZATION\0"
+	IF DEF(_DRIVER_EU)
+		db "LOCALISATION\0"
+	ELSE
+		db "LOCALIZATION\0"
+	ENDC
 	db "NEIL MCKENNA\0"
 	db "<CTRL_8F>ALEX BUSH\0"
+	IF DEF(_DRIVER_EU)
+		db "<CTRL_8F>M. S<BIG_Á>NCHEZ GARCIA\0"
+		db "<CTRL_8F>B. BENITEZ VERDEJO\0"
+		db "<CTRL_8F>L. <BIG_Á>LVAREZ S<BIG_Á>NCHEZ\0"
+		db "<CTRL_8F>KERSTIN WELTE\0"
+		db "<CTRL_8F>SILVIA CORDERO\0"
+		db "<CTRL_8F>JULIEN ONE AMOUGOU\0"
+	ENDC
 	db "<CTRL_8F> \0"
 	db " \0"
 	db "\0"

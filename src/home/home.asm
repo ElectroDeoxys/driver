@@ -437,12 +437,16 @@ Func_198f:
 	assert_table_length NUM_GAME_MODES
 
 .Credits:
-	; if player exited via input, then
-	; exit to Main Menu, otherwise go to Title screen
-	ld a, [wCreditsExitedByInput]
-	and a
-	jr z, .exit_to_titlescreen
-	jr .exit_to_main_menu
+	IF DEF(_DRIVER_EU)
+		jr .exit_to_titlescreen
+	ELSE
+		; if player exited via input, then
+		; exit to Main Menu, otherwise go to Title screen
+		ld a, [wCreditsExitedByInput]
+		and a
+		jr z, .exit_to_titlescreen
+		jr .exit_to_main_menu
+	ENDC
 
 .TakeARide:
 	; always exit to Main Menu
